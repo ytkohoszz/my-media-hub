@@ -1136,9 +1136,53 @@ a.mmh-backdrop-link:hover {
 }
 
 .mmh-rating-val {
+  font-size: 0.78rem;
   font-weight: var(--font-semibold, 600);
   color: var(--mmh-star-color);
   font-variant-numeric: tabular-nums;
+}
+
+.mmh-rating-val.is-empty {
+  font-weight: var(--font-normal, 400);
+  color: var(--text-muted);
+}
+
+.mmh-rewatch-prompt-host {
+  margin-top: 4px;
+  padding: 10px 11px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--trans-faint-06, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmh-rewatch-prompt-text {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: var(--text-normal);
+}
+
+.mmh-rewatch-prompt-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-btn-xs:not(.clickable-icon) {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+  flex: 1 1 auto;
+}
+
+.mmh-rewatch-prompt-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .mmh-halfstar-picker {
