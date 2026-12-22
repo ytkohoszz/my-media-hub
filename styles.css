@@ -268,6 +268,42 @@
   height: 13px;
 }
 
+.mmh-log-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-icon-action:not(.clickable-icon) {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 140ms var(--mmh-ease), background-color 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-icon-action:not(.clickable-icon) svg.svg-icon {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-icon-action:not(.clickable-icon):hover {
+  color: var(--text-normal);
+  background: var(--trans-faint-10, var(--background-modifier-hover));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-icon-action.is-danger:not(.clickable-icon):hover {
+  color: var(--color-red, #e06c75);
+  background: color-mix(in oklab, var(--color-red, #e06c75) 12%, transparent);
+}
+
 /* Segmented Filter Controls */
 .mmh-seg {
   display: inline-flex;
@@ -459,6 +495,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 18px 15px;
+}
+
+.mmh-grid-load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0 4px;
 }
 
 .mmh-poster-card {
@@ -750,6 +793,13 @@
   font-size: 0.81rem;
   color: var(--text-muted);
   font-weight: var(--font-normal, 400);
+}
+
+.mmh-review-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .mmh-review-date {
@@ -1306,16 +1356,34 @@ a.mmh-backdrop-link:hover {
 
 .mmh-diary-full-row {
   display: grid;
-  grid-template-columns: 36px 40px minmax(0, 1fr) 86px 96px auto;
+  grid-template-columns: 36px 40px minmax(0, 1fr) 64px 82px 86px auto;
   align-items: center;
-  gap: 12px;
-  padding: 9px 8px;
+  gap: 10px;
+  padding: 8px 8px;
   border-bottom: 1px solid var(--trans-faint-15, var(--background-modifier-border));
   font-size: 0.84rem;
 }
 
 .mmh-diary-full-row:last-child {
   border-bottom: none;
+}
+
+.mmh-diary-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.mmh-diary-flag-ic {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.mmh-diary-flag-ic svg.svg-icon {
+  width: 13px;
+  height: 13px;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-diary-link:not(.clickable-icon) {
@@ -1388,6 +1456,20 @@ a.mmh-backdrop-link:hover {
 
 .mmh-hist-bar.is-zero {
   background: var(--trans-faint-15, var(--background-modifier-border));
+}
+
+.mmh-stats-year-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-stats-charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .mmh-stats-kpi-grid {
@@ -1833,12 +1915,463 @@ a.mmh-backdrop-link:hover {
 }
 
 /* ==========================================================================
+   Section B: Vault Backlinks, Person Mini-Profile, Evening Strip & Artwork Gallery
+   ========================================================================== */
+
+.mmh-backlinks-sec {
+  margin-top: 6px;
+}
+
+.mmh-backlinks-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-backlink-chip:not(.clickable-icon) {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--trans-faint-06, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  color: var(--text-normal);
+  font-size: 0.78rem;
+  font-weight: var(--font-semi-medium, 500);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 140ms var(--mmh-ease), color 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-backlink-chip:not(.clickable-icon) svg.svg-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--text-muted);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-backlink-chip:not(.clickable-icon):hover {
+  background: var(--background-modifier-hover);
+  color: var(--color-accent-1, var(--interactive-accent));
+}
+
+/* Person Mini-Profile Island */
+.mmh-person-profile-card {
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mmh-person-profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mmh-person-profile-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mmh-person-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mmh-person-profile-name {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: var(--font-bold, 700);
+  color: var(--color-base-100, var(--text-normal));
+  line-height: 1.2;
+}
+
+.mmh-person-role-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.mmh-person-profile-kpis {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-person-kpi-badge {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  font-size: 0.76rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-person-kpi-badge.is-rating {
+  color: var(--mmh-star-color);
+}
+
+.mmh-person-kpi-badge svg.svg-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--mmh-like-color, #e06c75);
+}
+
+.mmh-person-roles-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+/* Minimalist Evening Watchlist Picker ("На вечер") */
+:is(.mmh-root, .mmh-modal-root) button.mmh-evening-trigger:not(.clickable-icon) {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 0.76rem;
+  gap: 6px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-evening-trigger:not(.clickable-icon) svg.svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.mmh-evening-strip {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-m, 12px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-30, var(--background-modifier-border));
+}
+
+.mmh-evening-thumb {
+  width: 44px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--background-secondary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mmh-evening-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-evening-thumb svg.svg-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.mmh-evening-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mmh-evening-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-evening-title-btn:not(.clickable-icon) {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--color-base-100, var(--text-normal));
+  font-size: 0.92rem;
+  font-weight: var(--font-semibold, 600);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-evening-title-btn:not(.clickable-icon):hover {
+  color: var(--color-accent-1, var(--interactive-accent));
+}
+
+.mmh-evening-year {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.mmh-evening-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-evening-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Visual Alternative Poster & Backdrop Gallery Modal */
+.modal:has(.mmh-artwork-modal) {
+  width: min(850px, 95vw);
+  max-width: 95vw;
+}
+
+.mmh-artwork-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mmh-art-preview-bar {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(260px, 1.15fr);
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-m, 12px);
+  background: var(--trans-faint-05, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-art-prev-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mmh-art-prev-poster {
+  width: 58px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mmh-art-prev-backdrop {
+  width: 154px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mmh-art-prev-poster img,
+.mmh-art-prev-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-art-prev-empty svg.svg-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.mmh-art-prev-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mmh-art-prev-title {
+  font-size: 0.79rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-normal);
+}
+
+.mmh-art-prev-state {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.mmh-art-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-art-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 220px;
+  justify-content: flex-end;
+}
+
+.mmh-art-search-row .mmh-input {
+  max-width: 240px;
+  height: 30px;
+}
+
+.mmh-art-search-row button.mmh-btn-ghost:not(.clickable-icon) {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+
+.mmh-art-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  padding: 7px 10px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--trans-faint-04, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
+}
+
+.mmh-art-gallery-host {
+  max-height: 390px;
+  overflow-y: auto;
+  padding: 3px;
+}
+
+.mmh-art-empty {
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-radius: var(--radius-m, 12px);
+  background: var(--trans-faint-04, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
+}
+
+.mmh-art-grid-posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 10px;
+}
+
+.mmh-art-grid-backdrops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-art-card:not(.clickable-icon) {
+  position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0;
+  margin: 0;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--background-secondary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  cursor: pointer;
+  transition: transform 140ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-art-card.is-poster:not(.clickable-icon) {
+  aspect-ratio: 2 / 3;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-art-card.is-backdrop:not(.clickable-icon) {
+  aspect-ratio: 16 / 9;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-art-card:not(.clickable-icon):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1.5px var(--text-muted);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-art-card.is-selected:not(.clickable-icon) {
+  box-shadow: 0 0 0 2.5px var(--interactive-accent), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.mmh-art-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-art-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(14, 16, 20, 0.78);
+  backdrop-filter: blur(6px);
+  color: #f4f5f7;
+  font-size: 0.67rem;
+  font-weight: var(--font-semibold, 600);
+  line-height: 1.3;
+  max-width: calc(100% - 12px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-art-dim {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(14, 16, 20, 0.68);
+  color: rgba(244, 245, 247, 0.9);
+  font-size: 0.63rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
    iPadOS / Mobile Touch Ergonomics & Responsive Breakpoints
    ========================================================================== */
 
 :is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-tab-btn:not(.clickable-icon),
 :is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-btn-primary:not(.clickable-icon),
-:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-btn-ghost:not(.clickable-icon) {
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-btn-ghost:not(.clickable-icon),
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-backlink-chip:not(.clickable-icon) {
   height: 40px;
   padding: 0 14px;
 }
@@ -1852,13 +2385,20 @@ a.mmh-backdrop-link:hover {
   min-height: 44px;
 }
 
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-icon-action:not(.clickable-icon) {
+  width: 36px;
+  height: 36px;
+}
+
 :is(body.is-mobile, body.is-tablet) .mmh-star-unit {
   width: 38px;
   height: 38px;
 }
 
 @media (max-width: 980px) {
-  .mmh-profile-columns {
+  .mmh-profile-columns,
+  .mmh-stats-charts-grid,
+  .mmh-art-preview-bar {
     grid-template-columns: 1fr;
   }
   .mmh-detail-body {
@@ -1888,7 +2428,7 @@ a.mmh-backdrop-link:hover {
     gap: 4px;
   }
   .mmh-diary-full-row {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: 28px minmax(0, 1fr) auto auto;
   }
   .mmh-diary-hide-sm {
     display: none;
@@ -1899,5 +2439,18 @@ a.mmh-backdrop-link:hover {
   }
   .mmh-import-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mmh-evening-strip {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .mmh-evening-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .mmh-art-grid-posters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mmh-art-grid-backdrops {
+    grid-template-columns: 1fr;
   }
 }
