@@ -2454,3 +2454,47 @@ a.mmh-backdrop-link:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.mmh-eco-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--trans-faint-18, var(--background-modifier-border));
+}
+
+.mmh-eco-btn {
+  appearance: none;
+  height: 30px;
+  padding: 0 9px;
+  border: none;
+  border-radius: var(--input-radius, 8px);
+  background: var(--trans-faint-06, var(--background-secondary));
+  color: var(--text-muted);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-22, var(--background-modifier-border));
+  font-size: 0.77rem;
+  font-weight: var(--font-semi-medium, 500);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.mmh-eco-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.mmh-eco-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+:is(body.is-mobile, body.is-tablet) .mmh-eco-btn {
+  height: 38px;
+  padding: 0 12px;
+}
+
