@@ -2264,6 +2264,10 @@ a.mmh-backdrop-link:hover {
   gap: 8px;
 }
 
+.mmh-import-opt-line .mmh-seg {
+  flex-wrap: wrap;
+}
+
 .mmh-import-check {
   display: inline-flex;
   align-items: center;
