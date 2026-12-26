@@ -1014,8 +1014,8 @@ a.mmh-backdrop-link:hover {
 .mmh-ext-ratings-box {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 11px 13px;
+  gap: 10.5px;
+  padding: 13px 13px;
   border-radius: var(--radius-sm, 10px);
   background: var(--background-primary);
   box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
@@ -1026,23 +1026,53 @@ a.mmh-backdrop-link:hover {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.77rem;
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.mmh-ext-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7.5px;
+  min-width: 0;
+}
+
+.mmh-ext-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4.5px;
+  overflow: hidden;
+}
+
+.mmh-ext-logo svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .mmh-ext-source {
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mmh-ext-val {
   font-weight: var(--font-semibold, 600);
   color: var(--text-normal);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-ext-refresh-btn:not(.clickable-icon) {
-  margin-top: 4px;
+  margin-top: 2px;
   padding: 5px 8px;
-  min-height: 28px;
+  min-height: 29px;
   width: 100%;
   border-radius: var(--radius-s, 7px);
   background: transparent;
@@ -1146,71 +1176,64 @@ a.mmh-backdrop-link:hover {
   margin-top: 1px;
 }
 
-/* Exact baseline lock between "Режиссёр:" label and clickable creator button
-   (overrides Obsidian's global button vertical-align: middle & line-height) */
+/* Pure inline formatting context lock between "Режиссёр: " and clickable <a> creator link:
+   both participate in the exact same text run (zero Flexbox, zero LayoutButton offset in Obsidian) */
 .mmh-detail-byline {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  column-gap: 6px;
-  row-gap: 3px;
-  margin-top: 3px;
-  font-size: 0.87rem;
-  line-height: 1.4;
+  display: block !important;
+  margin: 3px 0 0 !important;
+  padding: 0 !important;
+  font-size: 0.88rem;
+  line-height: 1.45;
   color: var(--text-muted);
 }
 
-.mmh-byline-label {
-  display: inline-block;
-  font-size: 0.87rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-  font-weight: var(--font-normal, 400);
-  vertical-align: baseline;
-}
-
-.mmh-byline-item {
-  display: inline-flex;
-  align-items: baseline;
-  vertical-align: baseline;
-  font-size: 0.87rem;
-  line-height: 1.4;
-}
-
+.mmh-byline-label,
 .mmh-byline-comma {
+  display: inline !important;
+  vertical-align: baseline !important;
+  position: static !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: var(--font-normal, 400);
   color: var(--text-muted);
-  font-size: 0.87rem;
-  line-height: 1.4;
-  vertical-align: baseline;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
+:is(.mmh-root, .mmh-modal-root) a.mmh-byline-link,
 :is(.mmh-root, .mmh-modal-root) button.mmh-byline-link:not(.clickable-icon) {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline !important;
   vertical-align: baseline !important;
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
   height: auto !important;
   min-height: 0 !important;
-  max-height: none;
+  max-height: none !important;
   padding: 0 !important;
   margin: 0 !important;
   border: 0 !important;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
   color: var(--color-base-100, var(--text-normal));
-  font-family: inherit;
-  font-size: 0.87rem;
-  line-height: 1.4 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
   font-weight: var(--font-semibold, 600);
   text-decoration: underline;
   text-decoration-color: color-mix(in oklab, var(--text-muted) 42%, transparent);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  cursor: pointer;
   transition:
     color 140ms var(--mmh-ease),
     text-decoration-color 140ms var(--mmh-ease);
 }
 
+:is(.mmh-root, .mmh-modal-root) a.mmh-byline-link:hover,
 :is(.mmh-root, .mmh-modal-root) button.mmh-byline-link:not(.clickable-icon):hover {
   color: var(--color-accent-1, var(--interactive-accent));
   text-decoration-color: currentColor;
@@ -1251,65 +1274,160 @@ a.mmh-backdrop-link:hover {
 }
 
 /* ==========================================================================
-   Inline Center-Column Credits & Genres (Calm Velocity 2.1.0 Single-Elevation)
+   Letterboxd-Style Harmonious 4-Tab Credits & Details (.mmh-lb-credits)
    ========================================================================== */
 
-.mmh-crew-sec,
+.mmh-lb-credits,
 .mmh-logs-sec {
   display: flex;
   flex-direction: column;
 }
 
-.mmh-crew-sec .mmh-sec-head,
 .mmh-logs-sec .mmh-sec-head {
   margin-bottom: 11px;
 }
 
-.mmh-credits-flow {
+.mmh-lb-tabs-bar {
   display: flex;
-  flex-direction: column;
-  gap: 13px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--trans-faint-20, var(--background-modifier-border));
+  margin-bottom: 14px;
 }
 
-.mmh-credits-group {
+.mmh-lb-tablist {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 18px;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.mmh-credits-group.is-full {
-  grid-column: 1 / -1;
+.mmh-lb-tablist::-webkit-scrollbar {
+  display: none;
 }
 
-.mmh-credits-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
-  align-items: start;
-}
-
-.mmh-credits-grid.has-divider {
-  padding-top: 12px;
-  border-top: 1px solid var(--trans-faint-16, var(--background-modifier-border));
-}
-
-.mmh-credits-label {
-  font-size: 0.74rem;
-  font-weight: var(--font-semi-medium, 500);
+:is(.mmh-root, .mmh-modal-root) button.mmh-lb-tab:not(.clickable-icon) {
+  position: relative;
+  padding: 7px 0 9px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--text-muted);
+  font-size: 0.83rem;
+  font-weight: var(--font-semibold, 600);
+  letter-spacing: 0.01em;
   line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 140ms var(--mmh-ease);
 }
 
-.mmh-credits-chips {
+:is(.mmh-root, .mmh-modal-root) button.mmh-lb-tab:not(.clickable-icon):hover {
+  color: var(--color-base-100, var(--text-normal));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-lb-tab.is-active:not(.clickable-icon) {
+  color: var(--color-base-100, var(--text-normal));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-lb-tab.is-active:not(.clickable-icon)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--mmh-star-color, var(--color-accent-1, var(--interactive-accent)));
+}
+
+.mmh-lb-tabs-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+}
+
+.mmh-lb-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 40px;
+}
+
+.mmh-lb-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
+.mmh-lb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mmh-lb-row {
+  display: grid;
+  grid-template-columns: minmax(128px, 168px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.mmh-lb-row-lead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mmh-lb-row-label {
+  font-size: 0.77rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mmh-lb-row-dots {
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--trans-faint-25, var(--background-modifier-border));
+  min-width: 12px;
+  transform: translateY(-3px);
+}
+
+.mmh-lb-row-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.mmh-lb-row-text {
+  font-size: 0.82rem;
+  color: var(--text-normal);
+  line-height: 1.4;
+}
+
+.mmh-lb-empty {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
 :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip:not(.clickable-icon) {
-  padding: 4.5px 10.5px;
-  border-radius: 7px;
+  padding: 5px 10.5px;
+  border-radius: 6px;
   background: var(--background-primary);
   box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
   color: var(--text-normal);
@@ -1319,6 +1437,7 @@ a.mmh-backdrop-link:hover {
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
+  cursor: pointer;
   transition:
     background-color 140ms var(--mmh-ease),
     color 140ms var(--mmh-ease),
@@ -1331,13 +1450,13 @@ a.mmh-backdrop-link:hover {
   box-shadow: 0 0 0 0.5px var(--color-accent-3, var(--interactive-accent));
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-genre:not(.clickable-icon) {
-  background: color-mix(in oklab, var(--background-primary) 42%, transparent);
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-more:not(.clickable-icon) {
+  background: transparent;
   box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
   color: var(--text-muted);
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-genre:not(.clickable-icon):hover {
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-more:not(.clickable-icon):hover {
   background: var(--background-primary);
   color: var(--text-normal);
   box-shadow: 0 0 0 0.5px var(--trans-faint-35, var(--background-modifier-border));
@@ -2717,6 +2836,10 @@ a.mmh-backdrop-link:hover {
   min-height: 36px;
 }
 
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-lb-tab:not(.clickable-icon) {
+  min-height: 40px;
+}
+
 :is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-icon-action:not(.clickable-icon) {
   width: 36px;
   height: 36px;
@@ -2755,9 +2878,12 @@ a.mmh-backdrop-link:hover {
   .mmh-detail-poster-box {
     max-width: 176px;
   }
-  .mmh-credits-grid {
+  .mmh-lb-row {
     grid-template-columns: 1fr;
-    gap: 11px;
+    gap: 5px;
+  }
+  .mmh-lb-row-dots {
+    display: none;
   }
   .mmh-diary-full-row {
     grid-template-columns: 28px minmax(0, 1fr) auto auto;
