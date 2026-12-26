@@ -1013,6 +1013,53 @@ a.mmh-backdrop-link:hover {
   font-variant-numeric: tabular-nums;
 }
 
+:is(.mmh-root, .mmh-modal-root) button.mmh-ext-refresh-btn:not(.clickable-icon) {
+  margin-top: 4px;
+  padding: 5px 8px;
+  min-height: 28px;
+  width: 100%;
+  border-radius: var(--radius-s, 7px);
+  background: transparent;
+  box-shadow: 0 0 0 0.5px var(--trans-faint-18, var(--background-modifier-border));
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: var(--font-medium, 500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition:
+    color 140ms var(--mmh-ease),
+    background-color 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-ext-refresh-btn:not(.clickable-icon):hover:not(:disabled) {
+  background: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.mmh-ext-refresh-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mmh-ext-refresh-ic svg.svg-icon {
+  width: 12px;
+  height: 12px;
+}
+
+@keyframes mmh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mmh-ext-refresh-btn.is-loading .mmh-ext-refresh-ic svg.svg-icon {
+  animation: mmh-spin 0.9s linear infinite;
+}
+
 /* Detail Center Column */
 .mmh-detail-center {
   display: flex;
