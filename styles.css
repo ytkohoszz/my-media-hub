@@ -908,7 +908,7 @@ a.mmh-backdrop-link:hover {
 .mmh-backdrop-wrap {
   position: relative;
   width: 100%;
-  height: 318px;
+  height: 336px;
   overflow: hidden;
   background: var(--mmh-stage-solid);
 }
@@ -917,37 +917,39 @@ a.mmh-backdrop-link:hover {
   height: 82px;
 }
 
-/* Multi-stop alpha mask dissolves image pixels smoothly to 0% before the bottom edge,
-   preventing any horizontal cutoff line in Velocity 2.1.0 Light or Dark themes */
+/* Keeps the upper ~60% of the banner crisp and vivid, then smoothly dissolves
+   alpha to 0% at the bottom so no hard horizontal cutoff line ever appears */
 .mmh-backdrop-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
   display: block;
-  opacity: 0.72;
+  opacity: 0.94;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000000 0%,
-    rgba(0, 0, 0, 0.92) 30%,
-    rgba(0, 0, 0, 0.54) 56%,
-    rgba(0, 0, 0, 0.14) 78%,
-    transparent 97%
+    #000000 56%,
+    rgba(0, 0, 0, 0.84) 69%,
+    rgba(0, 0, 0, 0.42) 83%,
+    rgba(0, 0, 0, 0.1) 93%,
+    transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000000 0%,
-    rgba(0, 0, 0, 0.92) 30%,
-    rgba(0, 0, 0, 0.54) 56%,
-    rgba(0, 0, 0, 0.14) 78%,
-    transparent 97%
+    #000000 56%,
+    rgba(0, 0, 0, 0.84) 69%,
+    rgba(0, 0, 0, 0.42) 83%,
+    rgba(0, 0, 0, 0.1) 93%,
+    transparent 100%
   );
 }
 
 .mmh-backdrop-img.is-blurred-poster {
-  filter: blur(24px) saturate(1.12);
+  filter: blur(22px) saturate(1.14);
   transform: scale(1.14);
-  opacity: 0.44;
+  opacity: 0.58;
 }
 
 .mmh-backdrop-scrim {
@@ -956,18 +958,19 @@ a.mmh-backdrop-link:hover {
   background:
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--mmh-stage-solid) 14%, transparent) 0%,
-      color-mix(in oklab, var(--mmh-stage-solid) 48%, transparent) 42%,
-      color-mix(in oklab, var(--mmh-stage-solid) 88%, transparent) 72%,
-      var(--mmh-stage-solid) 94%,
+      rgba(0, 0, 0, 0.14) 0%,
+      transparent 20%,
+      transparent 50%,
+      color-mix(in oklab, var(--mmh-stage-solid) 38%, transparent) 70%,
+      color-mix(in oklab, var(--mmh-stage-solid) 84%, transparent) 87%,
       var(--mmh-stage-solid) 100%
     ),
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--mmh-stage-solid) 78%, transparent) 0%,
-      transparent 16%,
-      transparent 84%,
-      color-mix(in oklab, var(--mmh-stage-solid) 78%, transparent) 100%
+      color-mix(in oklab, var(--mmh-stage-solid) 32%, transparent) 0%,
+      transparent 8%,
+      transparent 92%,
+      color-mix(in oklab, var(--mmh-stage-solid) 32%, transparent) 100%
     );
   pointer-events: none;
 }
@@ -975,11 +978,11 @@ a.mmh-backdrop-link:hover {
 .mmh-detail-body {
   position: relative;
   z-index: 3;
-  margin-top: -124px;
-  padding: 0 28px 20px;
+  margin-top: -106px;
+  padding: 0 24px 28px;
   display: grid;
-  grid-template-columns: 204px minmax(0, 1fr) 244px;
-  gap: 26px;
+  grid-template-columns: 200px minmax(0, 1fr) 238px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -1084,19 +1087,19 @@ a.mmh-backdrop-link:hover {
   animation: mmh-spin 0.9s linear infinite;
 }
 
-/* Detail Editorial Center Column (Hero Band) */
+/* Detail Editorial Center Column (Continuous Flow: Header -> Synopsis -> Credits -> Logs) */
 .mmh-detail-center {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
-  padding-top: 14px;
+  padding-top: 12px;
 }
 
 .mmh-detail-heading {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .mmh-detail-eyebrow {
@@ -1108,7 +1111,7 @@ a.mmh-backdrop-link:hover {
   line-height: 1.3;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .mmh-eyebrow-kind {
@@ -1127,7 +1130,7 @@ a.mmh-backdrop-link:hover {
 
 .mmh-detail-title {
   margin: 0;
-  font-size: 1.92rem;
+  font-size: 1.88rem;
   font-weight: var(--font-bold, 700);
   letter-spacing: -0.024em;
   line-height: 1.14;
@@ -1136,50 +1139,73 @@ a.mmh-backdrop-link:hover {
 }
 
 .mmh-detail-orig {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: var(--font-normal, 400);
-  line-height: 1.36;
+  line-height: 1.35;
   color: var(--text-muted);
   margin-top: 1px;
 }
 
+/* Exact baseline lock between "Режиссёр:" label and clickable creator button
+   (overrides Obsidian's global button vertical-align: middle & line-height) */
 .mmh-detail-byline {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-  font-size: 0.86rem;
-  line-height: 1.45;
+  column-gap: 6px;
+  row-gap: 3px;
+  margin-top: 3px;
+  font-size: 0.87rem;
+  line-height: 1.4;
   color: var(--text-muted);
 }
 
 .mmh-byline-label {
+  display: inline-block;
+  font-size: 0.87rem;
+  line-height: 1.4;
   color: var(--text-muted);
   font-weight: var(--font-normal, 400);
+  vertical-align: baseline;
 }
 
-.mmh-byline-names {
-  display: inline;
-  color: var(--text-normal);
+.mmh-byline-item {
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  font-size: 0.87rem;
+  line-height: 1.4;
 }
 
 .mmh-byline-comma {
   color: var(--text-muted);
+  font-size: 0.87rem;
+  line-height: 1.4;
+  vertical-align: baseline;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-byline-link:not(.clickable-icon) {
-  padding: 0;
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
   border-radius: 0;
+  box-shadow: none;
   background: transparent;
   color: var(--color-base-100, var(--text-normal));
+  font-family: inherit;
   font-size: 0.87rem;
+  line-height: 1.4 !important;
   font-weight: var(--font-semibold, 600);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--text-muted) 38%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--text-muted) 42%, transparent);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  display: inline;
   transition:
     color 140ms var(--mmh-ease),
     text-decoration-color 140ms var(--mmh-ease);
@@ -1207,15 +1233,15 @@ a.mmh-backdrop-link:hover {
 }
 
 .mmh-detail-synopsis-wrap {
-  padding-top: 14px;
+  padding-top: 13px;
   border-top: 1px solid var(--trans-faint-18, var(--background-modifier-border));
 }
 
 .mmh-detail-synopsis {
   margin: 0;
-  max-width: 64ch;
-  font-size: 0.93rem;
-  line-height: 1.66;
+  max-width: 65ch;
+  font-size: 0.92rem;
+  line-height: 1.64;
   color: var(--text-normal);
 }
 
@@ -1225,17 +1251,8 @@ a.mmh-backdrop-link:hover {
 }
 
 /* ==========================================================================
-   Lower Full-Width Detail Canvas (Tonal Crew & Cast Showcase + Diary Logs)
+   Inline Center-Column Credits & Genres (Calm Velocity 2.1.0 Single-Elevation)
    ========================================================================== */
-
-.mmh-detail-lower {
-  position: relative;
-  z-index: 3;
-  padding: 6px 28px 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
 
 .mmh-crew-sec,
 .mmh-logs-sec {
@@ -1243,48 +1260,58 @@ a.mmh-backdrop-link:hover {
   flex-direction: column;
 }
 
-.mmh-crew-showcase {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px 18px;
-  background: var(--background-primary);
-  border-radius: var(--radius-m, 12px);
-  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
+.mmh-crew-sec .mmh-sec-head,
+.mmh-logs-sec .mmh-sec-head {
+  margin-bottom: 11px;
 }
 
-.mmh-crew-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 14px 20px;
-  align-items: start;
-}
-
-.mmh-crew-col {
+.mmh-credits-flow {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 13px;
+}
+
+.mmh-credits-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   min-width: 0;
 }
 
-.mmh-crew-col-label {
-  font-size: 0.75rem;
-  font-weight: var(--font-semi-medium, 500);
-  color: var(--text-muted);
-  line-height: 1.2;
+.mmh-credits-group.is-full {
+  grid-column: 1 / -1;
 }
 
-.mmh-crew-chip-list {
+.mmh-credits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  align-items: start;
+}
+
+.mmh-credits-grid.has-divider {
+  padding-top: 12px;
+  border-top: 1px solid var(--trans-faint-16, var(--background-modifier-border));
+}
+
+.mmh-credits-label {
+  font-size: 0.74rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.mmh-credits-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-crew-chip:not(.clickable-icon) {
-  padding: 4px 10px;
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip:not(.clickable-icon) {
+  padding: 4.5px 10.5px;
   border-radius: 7px;
-  background: var(--trans-faint-08, var(--background-secondary));
-  box-shadow: 0 0 0 0.5px var(--trans-faint-22, var(--background-modifier-border));
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
   color: var(--text-normal);
   font-size: 0.8rem;
   font-weight: var(--font-semi-medium, 500);
@@ -1292,110 +1319,28 @@ a.mmh-backdrop-link:hover {
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   transition:
     background-color 140ms var(--mmh-ease),
     color 140ms var(--mmh-ease),
     box-shadow 140ms var(--mmh-ease);
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-crew-chip.is-creator:not(.clickable-icon) {
-  background: color-mix(in oklab, var(--interactive-accent) 10%, var(--background-secondary));
-  box-shadow: 0 0 0 0.5px color-mix(in oklab, var(--interactive-accent) 26%, var(--background-modifier-border));
-  color: var(--color-base-100, var(--text-normal));
-  font-weight: var(--font-semibold, 600);
-}
-
-:is(.mmh-root, .mmh-modal-root) button.mmh-crew-chip.is-genre:not(.clickable-icon) {
-  background: color-mix(in oklab, var(--mmh-star-color) 10%, var(--background-secondary));
-  box-shadow: 0 0 0 0.5px color-mix(in oklab, var(--mmh-star-color) 28%, var(--background-modifier-border));
-  color: var(--text-normal);
-}
-
-:is(.mmh-root, .mmh-modal-root) button.mmh-crew-chip:not(.clickable-icon):hover {
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip:not(.clickable-icon):hover {
   background: var(--color-accent-4, var(--background-modifier-hover));
   color: var(--color-accent-1, var(--interactive-accent));
-  box-shadow: 0 0 0 0.5px var(--color-accent-2, var(--interactive-accent));
+  box-shadow: 0 0 0 0.5px var(--color-accent-3, var(--interactive-accent));
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-crew-chip.is-genre:not(.clickable-icon):hover {
-  background: color-mix(in oklab, var(--mmh-star-color) 18%, var(--background-secondary));
-  color: var(--mmh-star-color);
-  box-shadow: 0 0 0 0.5px var(--mmh-star-color);
-}
-
-.mmh-cast-block {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.mmh-cast-block.has-divider {
-  padding-top: 14px;
-  border-top: 1px solid var(--trans-faint-16, var(--background-modifier-border));
-}
-
-.mmh-cast-head {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.mmh-cast-count {
-  font-size: 0.72rem;
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-genre:not(.clickable-icon) {
+  background: color-mix(in oklab, var(--background-primary) 42%, transparent);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
   color: var(--text-muted);
-  opacity: 0.72;
-  font-variant-numeric: tabular-nums;
 }
 
-.mmh-cast-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-:is(.mmh-root, .mmh-modal-root) button.mmh-actor-chip:not(.clickable-icon) {
-  padding: 4px 10px 4px 5px;
-  border-radius: 999px;
-  background: var(--trans-faint-06, var(--background-secondary));
-  box-shadow: 0 0 0 0.5px var(--trans-faint-22, var(--background-modifier-border));
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-genre:not(.clickable-icon):hover {
+  background: var(--background-primary);
   color: var(--text-normal);
-  font-size: 0.8rem;
-  font-weight: var(--font-semi-medium, 500);
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition:
-    background-color 140ms var(--mmh-ease),
-    color 140ms var(--mmh-ease),
-    box-shadow 140ms var(--mmh-ease),
-    transform 140ms var(--mmh-ease);
-}
-
-:is(.mmh-root, .mmh-modal-root) button.mmh-actor-chip:not(.clickable-icon):hover {
-  background: var(--color-accent-4, var(--background-modifier-hover));
-  color: var(--color-accent-1, var(--interactive-accent));
-  box-shadow: 0 0 0 0.5px var(--color-accent-2, var(--interactive-accent));
-}
-
-.mmh-actor-avatar {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--interactive-accent) 14%, var(--background-primary));
-  color: var(--color-accent-1, var(--interactive-accent));
-  font-size: 0.64rem;
-  font-weight: var(--font-bold, 700);
-  letter-spacing: -0.02em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.mmh-actor-name {
-  line-height: 1.2;
+  box-shadow: 0 0 0 0.5px var(--trans-faint-35, var(--background-modifier-border));
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-person-link:not(.clickable-icon) {
@@ -2768,8 +2713,7 @@ a.mmh-backdrop-link:hover {
   min-height: 44px;
 }
 
-:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-crew-chip:not(.clickable-icon),
-:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-actor-chip:not(.clickable-icon) {
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip:not(.clickable-icon) {
   min-height: 36px;
 }
 
@@ -2805,18 +2749,15 @@ a.mmh-backdrop-link:hover {
   }
   .mmh-detail-body {
     margin-top: -72px;
-    padding: 0 16px 18px;
+    padding: 0 16px 22px;
     grid-template-columns: 1fr;
-  }
-  .mmh-detail-lower {
-    padding: 4px 16px 22px;
   }
   .mmh-detail-poster-box {
     max-width: 176px;
   }
-  .mmh-crew-grid {
+  .mmh-credits-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 11px;
   }
   .mmh-diary-full-row {
     grid-template-columns: 28px minmax(0, 1fr) auto auto;
