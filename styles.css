@@ -793,7 +793,7 @@
 
 .mmh-review-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 14px;
@@ -801,14 +801,20 @@
 
 .mmh-review-title-group {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 4px 8px;
   min-width: 0;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-review-title-btn:not(.clickable-icon) {
+  display: inline-flex;
+  align-items: center;
   padding: 0;
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  line-height: 1.25;
   background: transparent;
   color: var(--color-base-100, var(--text-normal));
   font-size: 0.96rem;
@@ -822,9 +828,32 @@
 }
 
 .mmh-review-year {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25;
   font-size: 0.81rem;
   color: var(--text-muted);
   font-weight: var(--font-normal, 400);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-review-title-group .mmh-stars-inline {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.mmh-review-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.66rem;
+  font-weight: var(--font-medium, 500);
+  line-height: 1.35;
+  color: var(--text-muted);
+  background: var(--trans-faint-15, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
 }
 
 .mmh-review-meta-right {
@@ -1869,9 +1898,16 @@ body.theme-light :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-favor
   border-bottom: none;
 }
 
+.mmh-diary-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .mmh-diary-full-row {
   display: grid;
-  grid-template-columns: 36px 40px minmax(0, 1fr) 64px 82px 86px auto;
+  grid-template-columns: 30px 36px minmax(0, 1fr) 52px 72px 86px 76px;
   align-items: center;
   gap: 10px;
   padding: 8px 8px;
@@ -1883,11 +1919,35 @@ body.theme-light :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-favor
   border-bottom: none;
 }
 
+.mmh-diary-col-year {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mmh-diary-col-kind {
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-diary-col-stars {
+  text-align: left;
+  white-space: nowrap;
+}
+
 .mmh-diary-row-actions {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
+  width: 76px;
+  flex-shrink: 0;
 }
 
 .mmh-diary-flag-ic {
@@ -3668,7 +3728,7 @@ a.mmh-person-ext-link:hover {
     display: none;
   }
   .mmh-diary-full-row {
-    grid-template-columns: 28px minmax(0, 1fr) auto auto;
+    grid-template-columns: 28px minmax(0, 1fr) 76px 68px;
   }
   .mmh-diary-hide-sm {
     display: none;
@@ -4642,4 +4702,144 @@ a.mmh-person-ext-link:hover {
 :is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-fav-slot-mini-btn:not(.clickable-icon) {
   width: 28px;
   height: 28px;
+}
+
+/* ==========================================================================
+   Curated Lists Category Pills, Group Headings & Modal Overlap Fix
+   ========================================================================== */
+
+.mmh-list-modal-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mmh-list-modal-kind-seg {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mmh-list-current-scroll {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mmh-list-current-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--trans-faint-12, var(--background-modifier-border));
+}
+
+.mmh-list-current-row:last-child {
+  border-bottom: none;
+}
+
+.mmh-list-current-num {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-list-current-title {
+  font-size: 0.83rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-list-picker-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmh-list-picker-area {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 2px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-list-picker-row:not(.clickable-icon) {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  color: var(--text-normal);
+  text-align: left;
+  transition: background 120ms var(--mmh-ease), box-shadow 120ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-list-picker-row:not(.clickable-icon):hover {
+  background: var(--trans-faint-15, var(--background-modifier-hover));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-45, var(--background-modifier-border-hover));
+}
+
+.mmh-list-picker-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+
+.mmh-list-picker-add {
+  color: var(--interactive-accent);
+  font-size: 0.74rem;
+  font-weight: var(--font-semibold, 600);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.mmh-list-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: var(--font-medium, 500);
+  color: var(--text-muted);
+  background: var(--trans-faint-15, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mmh-list-cat-group {
+  margin-bottom: 18px;
+}
+
+.mmh-list-cat-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: var(--font-bold, 700);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 4px 0 10px;
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-list-picker-row:not(.clickable-icon) {
+  min-height: 42px;
 }
