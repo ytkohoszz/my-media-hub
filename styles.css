@@ -2143,6 +2143,33 @@ a.mmh-backdrop-link:hover {
   margin-top: 2px;
 }
 
+.mmh-import-kp-api-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mmh-import-kp-api-row .mmh-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+
+.mmh-import-kp-api-status {
+  font-size: 0.74rem;
+  color: var(--color-accent-1, var(--text-accent));
+  margin-top: 4px;
+}
+
+.mmh-import-kp-api-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
 .mmh-import-guide-box {
   display: flex;
   flex-direction: column;
