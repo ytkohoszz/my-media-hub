@@ -2412,89 +2412,725 @@ a.mmh-backdrop-link:hover {
   color: var(--color-accent-1, var(--interactive-accent));
 }
 
-/* Person Mini-Profile Island */
+/* Person Dossier Profile Island (IMDb/TMDB × Letterboxd × Velocity 2.1.0) */
 .mmh-person-profile-card {
-  margin-bottom: 14px;
-  padding: 14px 18px;
+  margin-bottom: 16px;
+  padding: 16px 20px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
-.mmh-person-profile-top {
+.mmh-person-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
-.mmh-person-profile-left {
-  display: flex;
+.mmh-person-topbar-right {
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  min-width: 0;
+  gap: 6px;
 }
 
-.mmh-person-title-wrap {
+a.mmh-person-ext-link {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius-s, 7px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: var(--font-semi-medium, 500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 140ms var(--mmh-ease), background-color 140ms var(--mmh-ease);
+}
+
+a.mmh-person-ext-link svg.svg-icon {
+  width: 11.5px;
+  height: 11.5px;
+}
+
+a.mmh-person-ext-link:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.mmh-person-refresh-btn.is-loading svg.svg-icon {
+  animation: mmh-spin 0.9s linear infinite;
+}
+
+.mmh-person-hero {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.mmh-person-rail {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 14px;
   min-width: 0;
 }
 
-.mmh-person-profile-name {
+.mmh-person-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-m, 12px);
+  overflow: hidden;
+  background: var(--background-primary);
+  box-shadow:
+    0 0 0 0.5px var(--trans-faint-30, var(--background-modifier-border)),
+    0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.mmh-person-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.mmh-person-monogram {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.1rem;
+  font-weight: var(--font-bold, 700);
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at 75% 20%, color-mix(in oklab, var(--interactive-accent) 18%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--background-secondary) 0%, var(--background-primary) 100%);
+}
+
+.mmh-person-portrait.is-loading .mmh-person-monogram {
+  animation: mmh-shimmer-pulse 1.4s ease-in-out infinite;
+}
+
+.mmh-person-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 14px;
+  border-radius: var(--radius-m, 12px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-22, var(--background-modifier-border));
+}
+
+.mmh-person-info-heading {
+  font-size: 0.78rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-base-100, var(--text-normal));
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--trans-faint-15, var(--background-modifier-border));
+}
+
+.mmh-person-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mmh-person-info-label {
+  font-size: 0.7rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-muted);
+}
+
+.mmh-person-info-val {
+  font-size: 0.79rem;
+  line-height: 1.35;
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-person-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mmh-person-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mmh-person-role-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mmh-person-name {
   margin: 0;
+  font-size: 1.75rem;
+  font-weight: var(--font-bold, 700);
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  color: var(--color-base-100, var(--text-normal));
+}
+
+.mmh-person-localized-name {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.mmh-person-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mmh-person-kpi-tile,
+:is(.mmh-root, .mmh-modal-root) button.mmh-person-kpi-tile:not(.clickable-icon) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-22, var(--background-modifier-border));
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-person-kpi-tile.is-interactive:not(.clickable-icon):hover {
+  background: var(--background-modifier-hover);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-person-kpi-tile.is-active:not(.clickable-icon) {
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+  box-shadow: 0 0 0 1px var(--color-accent-3, var(--interactive-accent));
+}
+
+.mmh-person-kpi-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 1.12rem;
   font-weight: var(--font-bold, 700);
   color: var(--color-base-100, var(--text-normal));
   line-height: 1.2;
 }
 
-.mmh-person-role-sub {
-  font-size: 0.75rem;
+.mmh-person-kpi-tile.is-rating .mmh-person-kpi-num {
+  color: var(--mmh-star-color);
+}
+
+.mmh-person-kpi-tile.is-liked .mmh-person-kpi-num svg.svg-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--mmh-heart-color);
+  fill: currentColor;
+}
+
+.mmh-person-kpi-lbl {
+  font-size: 0.71rem;
   color: var(--text-muted);
 }
 
-.mmh-person-profile-kpis {
+.mmh-person-section {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmh-person-sec-title {
+  font-size: 0.86rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-base-100, var(--text-normal));
+  letter-spacing: -0.01em;
+}
+
+.mmh-person-bio-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--text-normal);
+  white-space: pre-line;
+  max-width: 72ch;
+}
+
+.mmh-person-bio-text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Shimmer Placeholders */
+@keyframes mmh-shimmer-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.mmh-person-shimmer-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mmh-shimmer-line {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--trans-faint-18, var(--background-modifier-hover));
+  animation: mmh-shimmer-pulse 1.3s ease-in-out infinite;
+}
+
+.mmh-shimmer-line.is-short {
+  width: 62%;
+}
+
+.mmh-shimmer-line.is-award-skel {
+  height: 44px;
+  border-radius: 10px;
+}
+
+/* Known For Horizontal Strip */
+.mmh-known-for-strip {
+  display: flex;
+  gap: 11px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.mmh-known-card {
+  flex: 0 0 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.mmh-known-poster {
+  position: relative;
+  width: 112px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-s, 8px);
+  overflow: hidden;
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  transition: transform 150ms var(--mmh-ease), box-shadow 150ms var(--mmh-ease);
+}
+
+.mmh-known-card:hover .mmh-known-poster {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1.5px var(--interactive-accent),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.mmh-known-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-known-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.mmh-known-badge {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.65rem;
+  font-weight: var(--font-semibold, 600);
+  backdrop-filter: blur(6px);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-known-badge.is-rated {
+  background: rgba(14, 16, 20, 0.86);
+  color: var(--mmh-star-color);
+}
+
+.mmh-known-badge.is-done {
+  background: rgba(20, 42, 32, 0.88);
+  color: var(--mmh-star-color);
+}
+
+.mmh-known-badge.is-wl {
+  background: rgba(14, 16, 20, 0.84);
+  color: var(--color-accent-1, #7aa2f7);
+}
+
+.mmh-known-title {
+  font-size: 0.74rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-normal);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mmh-known-year {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Awards Trophy Shelf & Vertical Column */
+.mmh-person-awards-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.mmh-person-awards-title-group {
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.mmh-person-kpi-badge {
-  height: 28px;
-  padding: 0 10px;
-  border-radius: var(--radius-s, 8px);
-  background: var(--background-primary);
-  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
-  font-size: 0.76rem;
+.mmh-awards-summary-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.71rem;
   font-weight: var(--font-semibold, 600);
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   font-variant-numeric: tabular-nums;
 }
 
-.mmh-person-kpi-badge.is-rating {
-  color: var(--mmh-star-color);
+.mmh-awards-summary-pill.is-win {
+  background: color-mix(in oklab, #e5b842 18%, var(--background-primary));
+  color: #d6a636;
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, #e5b842 42%, transparent);
 }
 
-.mmh-person-kpi-badge svg.svg-icon {
-  width: 13px;
-  height: 13px;
-  color: var(--mmh-like-color, #e06c75);
+.mmh-awards-summary-pill.is-nom {
+  background: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-awards-trophies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.mmh-trophy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: color-mix(in oklab, #e5b842 11%, var(--background-primary));
+  box-shadow: 0 0 0 0.5px color-mix(in oklab, #e5b842 34%, transparent);
+  font-size: 0.74rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-normal);
+}
+
+.mmh-trophy-chip-ic {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.mmh-trophy-chip-ic svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.mmh-trophy-chip-count {
+  font-weight: var(--font-bold, 700);
+  color: #d6a636;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mmh-award-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
+}
+
+.mmh-award-row.is-win {
+  background: color-mix(in oklab, #e5b842 5.5%, var(--background-primary));
+  box-shadow: 0 0 0 0.5px color-mix(in oklab, #e5b842 26%, transparent);
+}
+
+.mmh-award-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.mmh-award-emblem svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.mmh-award-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mmh-award-name {
+  font-size: 0.8rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-normal);
+  line-height: 1.32;
+}
+
+.mmh-award-work {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-award-work-link:not(.clickable-icon) {
+  align-self: flex-start;
+  padding: 0;
+  background: transparent;
+  color: var(--color-accent-1, var(--text-accent));
+  font-size: 0.72rem;
+  font-weight: var(--font-semi-medium, 500);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.mmh-award-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.mmh-award-kind-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.67rem;
+  font-weight: var(--font-semibold, 600);
+}
+
+.mmh-award-kind-pill.is-win {
+  background: color-mix(in oklab, #e5b842 18%, transparent);
+  color: #d6a636;
+}
+
+.mmh-award-kind-pill.is-nom {
+  background: var(--trans-faint-10, var(--background-secondary));
+  color: var(--text-muted);
+}
+
+.mmh-award-year {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: right;
+}
+
+.mmh-awards-more-btn {
+  align-self: flex-start;
 }
 
 .mmh-person-roles-bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--trans-faint-15, var(--background-modifier-border));
+}
+
+/* Chronological Filmography Timeline */
+.mmh-person-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mmh-tl-row {
+  display: grid;
+  grid-template-columns: 48px 14px 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--trans-faint-12, var(--background-modifier-border));
+}
+
+.mmh-tl-row:last-child {
+  border-bottom: none;
+}
+
+.mmh-tl-year {
+  font-size: 0.8rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-tl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-4, transparent);
+  justify-self: center;
+}
+
+.mmh-tl-thumb {
+  width: 36px;
+  aspect-ratio: 2 / 3;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--background-secondary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mmh-tl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-tl-thumb svg.svg-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+
+.mmh-tl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-tl-title:not(.clickable-icon) {
+  padding: 0;
+  background: transparent;
+  color: var(--color-base-100, var(--text-normal));
+  font-size: 0.88rem;
+  font-weight: var(--font-semibold, 600);
+  text-align: left;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-tl-title:not(.clickable-icon):hover {
+  color: var(--color-accent-1, var(--interactive-accent));
+}
+
+.mmh-tl-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-tl-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+@container mmh-root (max-width: 860px) {
+  .mmh-person-hero {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .mmh-person-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container mmh-root (max-width: 640px) {
+  .mmh-person-hero {
+    grid-template-columns: 1fr;
+  }
+  .mmh-person-portrait {
+    max-width: 176px;
+  }
+  .mmh-award-row {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+  .mmh-award-meta {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .mmh-tl-row {
+    grid-template-columns: 40px 10px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .mmh-tl-thumb {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .mmh-person-hero {
+    grid-template-columns: 1fr;
+  }
+  .mmh-person-portrait {
+    max-width: 176px;
+  }
+  .mmh-person-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Minimalist Evening Watchlist Picker ("На вечер") */
