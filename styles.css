@@ -3767,3 +3767,205 @@ a.mmh-person-ext-link:hover {
     border-top: 1px solid var(--trans-faint-15, var(--background-modifier-border));
   }
 }
+
+/* ==========================================================================
+   Global Catalog Search, Virtual Pages & Full Person Filmography (v0.1.25)
+   ========================================================================== */
+
+.mmh-detail-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-virtual-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(14, 16, 20, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+  color: rgba(242, 244, 248, 0.92);
+  font-size: 0.72rem;
+  font-weight: var(--font-semi-medium, 500);
+}
+
+.mmh-virtual-recs-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.mmh-known-badge.is-tmdb {
+  background: rgba(14, 16, 20, 0.82);
+  color: rgba(235, 239, 245, 0.94);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-catalog-toggle-btn:not(.clickable-icon) {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+  gap: 5px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-catalog-toggle-btn.is-active:not(.clickable-icon) {
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+  color: var(--color-accent-1, var(--interactive-accent));
+  box-shadow: 0 0 0 0.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-catalog-toggle-btn:not(.clickable-icon) svg.svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.mmh-catalog-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mmh-catalog-people-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-catalog-person-chip:not(.clickable-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  color: var(--text-normal);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-catalog-person-chip:not(.clickable-icon):hover {
+  background: var(--background-modifier-hover);
+  box-shadow: 0 0 0 0.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+.mmh-catalog-person-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--background-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.mmh-catalog-person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.mmh-catalog-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mmh-catalog-person-name {
+  font-size: 0.8rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-normal);
+  line-height: 1.2;
+}
+
+.mmh-catalog-person-dept {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.mmh-poster-card.is-catalog-unwatched .mmh-poster-frame {
+  opacity: 0.9;
+}
+
+.mmh-poster-card.is-catalog-unwatched:hover .mmh-poster-frame {
+  opacity: 1;
+}
+
+.mmh-poster-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 2px 0;
+  min-width: 0;
+}
+
+.mmh-poster-title {
+  font-size: 0.76rem;
+  font-weight: var(--font-semi-medium, 500);
+  color: var(--text-normal);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-poster-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-tl-dot.is-unwatched {
+  background: var(--text-faint, var(--text-muted));
+  box-shadow: 0 0 0 2px var(--trans-faint-15, transparent);
+}
+
+.mmh-tl-tmdb-score {
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-tl-unwatched-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--trans-faint-10, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-22, var(--background-modifier-border));
+  color: var(--text-muted);
+  font-size: 0.67rem;
+  font-weight: var(--font-semi-medium, 500);
+}
+
+.mmh-library-empty-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mmh-catalog-search-prompt {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-catalog-toggle-btn:not(.clickable-icon) {
+  height: 36px;
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-catalog-person-chip:not(.clickable-icon) {
+  min-height: 40px;
+}
