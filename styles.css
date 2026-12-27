@@ -1242,6 +1242,33 @@ a.mmh-backdrop-link:hover {
   text-decoration-color: currentColor;
 }
 
+:is(.mmh-root, .mmh-modal-root) a.mmh-byline-link.is-favorite-person,
+:is(.mmh-root, .mmh-modal-root) button.mmh-byline-link.is-favorite-person:not(.clickable-icon) {
+  color: #f3d280;
+  text-decoration-color: color-mix(in oklab, #eab844 55%, transparent);
+  text-shadow: 0 0 12px color-mix(in oklab, #eab844 32%, transparent);
+}
+
+:is(.mmh-root, .mmh-modal-root) a.mmh-byline-link.is-favorite-person:hover,
+:is(.mmh-root, .mmh-modal-root) button.mmh-byline-link.is-favorite-person:not(.clickable-icon):hover {
+  color: #fae3a2;
+  text-decoration-color: #f2c95c;
+  text-shadow: 0 0 15px color-mix(in oklab, #eab844 45%, transparent);
+}
+
+body.theme-light :is(.mmh-root, .mmh-modal-root) a.mmh-byline-link.is-favorite-person,
+body.theme-light :is(.mmh-root, .mmh-modal-root) button.mmh-byline-link.is-favorite-person:not(.clickable-icon) {
+  color: #9a6605;
+  text-decoration-color: color-mix(in oklab, #c88d14 55%, transparent);
+  text-shadow: none;
+}
+
+body.theme-light :is(.mmh-root, .mmh-modal-root) a.mmh-byline-link.is-favorite-person:hover,
+body.theme-light :is(.mmh-root, .mmh-modal-root) button.mmh-byline-link.is-favorite-person:not(.clickable-icon):hover {
+  color: #704903;
+  text-decoration-color: #c88d14;
+}
+
 .mmh-book-progress-wrap {
   width: 100%;
   max-width: 320px;
@@ -1455,6 +1482,40 @@ a.mmh-backdrop-link:hover {
   background: var(--color-accent-4, var(--background-modifier-hover));
   color: var(--color-accent-1, var(--interactive-accent));
   box-shadow: 0 0 0 0.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-favorite-person:not(.clickable-icon) {
+  background: color-mix(in oklab, #e6b94c 12%, var(--background-primary));
+  color: #f3d280;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, #eab844 52%, transparent),
+    0 0 12px -2px color-mix(in oklab, #eab844 26%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff3c4 14%, transparent);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-favorite-person:not(.clickable-icon):hover {
+  background: color-mix(in oklab, #e6b94c 19%, var(--background-primary));
+  color: #fae3a2;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, #f2c95c 76%, transparent),
+    0 0 16px -1px color-mix(in oklab, #eab844 38%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff3c4 20%, transparent);
+}
+
+body.theme-light :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-favorite-person:not(.clickable-icon) {
+  background: color-mix(in oklab, #d99b1e 13%, var(--background-primary));
+  color: #8a5d07;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, #c88d14 48%, transparent),
+    0 0 10px -2px color-mix(in oklab, #d99b1e 22%, transparent);
+}
+
+body.theme-light :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-favorite-person:not(.clickable-icon):hover {
+  background: color-mix(in oklab, #d99b1e 20%, var(--background-primary));
+  color: #6e4804;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, #b57e0e 68%, transparent),
+    0 0 12px -1px color-mix(in oklab, #d99b1e 32%, transparent);
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-credit-chip.is-more:not(.clickable-icon) {
