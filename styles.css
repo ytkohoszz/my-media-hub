@@ -1302,7 +1302,7 @@ a.mmh-backdrop-link:hover {
 .mmh-lb-tablist {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -3663,6 +3663,30 @@ a.mmh-person-ext-link:hover {
 :is(body.is-mobile, body.is-tablet, .is-touch-preview) :is(.mmh-root, .mmh-modal-root) button.mmh-eco-btn.is-icon-only:not(.clickable-icon) {
   width: 36px;
   padding: 0;
+}
+
+.mmh-modal-enrich-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.mmh-modal-enrich-bar .mmh-input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+@container mmh-root (max-width: 960px) {
+  .mmh-lb-tablist {
+    gap: 11px;
+  }
+  :is(.mmh-root, .mmh-modal-root) button.mmh-lb-tab:not(.clickable-icon) {
+    font-size: 0.79rem;
+  }
+  .mmh-lb-edit-label {
+    display: none;
+  }
 }
 
 @container mmh-root (max-width: 1020px) {
