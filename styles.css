@@ -3161,14 +3161,36 @@ a.mmh-person-ext-link:hover {
   color: var(--text-muted);
 }
 
-.mmh-person-roles-bar {
+/* Person Works Island (Timeline + Minimal Two-Mode Toggle) */
+.mmh-person-works-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mmh-person-works-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--trans-faint-15, var(--background-modifier-border));
+}
+
+.mmh-person-select {
+  width: auto;
+  max-width: 170px;
+  height: 30px;
+  font-size: 0.76rem;
+  padding: 0 24px 0 9px;
+}
+
+body.is-mobile .mmh-person-mode-seg .mmh-seg-btn,
+body.is-tablet .mmh-person-mode-seg .mmh-seg-btn,
+body.is-mobile .mmh-person-select,
+body.is-tablet .mmh-person-select {
+  min-height: 36px;
 }
 
 /* Chronological Filmography Timeline */
@@ -3183,8 +3205,24 @@ a.mmh-person-ext-link:hover {
   grid-template-columns: 48px 14px 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  padding: 8px 6px;
+  padding: 8px 8px;
   border-bottom: 1px solid var(--trans-faint-12, var(--background-modifier-border));
+}
+
+.mmh-tl-row.is-clickable {
+  cursor: pointer;
+  border-radius: 8px;
+  min-height: 56px;
+  transition: background-color 120ms ease;
+}
+
+.mmh-tl-row.is-clickable:hover {
+  background: var(--trans-faint-8, var(--background-modifier-hover));
+}
+
+.mmh-tl-row.is-clickable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1.5px var(--interactive-accent);
 }
 
 .mmh-tl-row:last-child {
@@ -3239,6 +3277,20 @@ a.mmh-person-ext-link:hover {
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+}
+
+.mmh-tl-title-text {
+  color: var(--color-base-100, var(--text-normal));
+  font-size: 0.88rem;
+  font-weight: var(--font-semibold, 600);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmh-tl-row.is-clickable:hover .mmh-tl-title-text {
+  color: var(--color-accent-1, var(--interactive-accent));
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-tl-title:not(.clickable-icon) {
@@ -3298,11 +3350,12 @@ a.mmh-person-ext-link:hover {
     justify-content: flex-start;
   }
   .mmh-tl-row {
-    grid-template-columns: 40px 10px minmax(0, 1fr) auto;
+    grid-template-columns: 36px 8px 30px minmax(0, 1fr) auto;
     gap: 8px;
+    padding: 7px 4px;
   }
   .mmh-tl-thumb {
-    display: none;
+    width: 30px;
   }
 }
 
