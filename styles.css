@@ -5261,3 +5261,95 @@ a.mmh-person-ext-link:hover {
   height: 36px;
   opacity: 0.7;
 }
+
+/* ==========================================================================
+   Fast TMDB Artwork Upgrade Banner & Smooth Poster Shimmer (v0.1.33)
+   ========================================================================== */
+
+.mmh-slow-art-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 7px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-m, 10px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-slow-art-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-slow-art-ic {
+  display: inline-flex;
+  align-items: center;
+  color: var(--interactive-accent);
+}
+
+.mmh-slow-art-ic svg.svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.mmh-slow-art-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-slow-art-btn:not(.clickable-icon) {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+  color: var(--color-accent-1, var(--interactive-accent));
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+  box-shadow: 0 0 0 0.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-slow-art-btn:not(.clickable-icon):hover {
+  filter: brightness(1.06);
+}
+
+@keyframes mmh-img-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.mmh-poster-inner img,
+.mmh-lb-list-thumb-inner img {
+  transition: opacity 220ms var(--mmh-ease);
+}
+
+.mmh-poster-inner.is-img-loading,
+.mmh-lb-list-thumb-inner.is-img-loading {
+  background: linear-gradient(
+    90deg,
+    var(--background-secondary) 25%,
+    color-mix(in oklab, var(--background-modifier-hover) 72%, var(--background-secondary)) 50%,
+    var(--background-secondary) 75%
+  );
+  background-size: 240% 100%;
+  animation: mmh-img-shimmer 1.5s ease-in-out infinite;
+}
+
+.mmh-poster-inner.is-img-loading img,
+.mmh-lb-list-thumb-inner.is-img-loading img {
+  opacity: 0;
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-slow-art-btn:not(.clickable-icon) {
+  height: 36px;
+  padding: 0 12px;
+}
