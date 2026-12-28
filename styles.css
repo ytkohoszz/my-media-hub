@@ -3321,8 +3321,42 @@ body.is-tablet .mmh-person-select {
 .mmh-tl-right {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.mmh-tl-fee-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-normal) 5%, transparent);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text-normal) 14%, transparent);
+  color: var(--text-muted);
+  font-size: 0.71rem;
+  font-weight: var(--font-medium, 500);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  line-height: 1.35;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.mmh-tl-row.is-clickable:hover .mmh-tl-fee-pill {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+}
+
+@container mmh-root (max-width: 560px) {
+  .mmh-tl-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .mmh-tl-fee-pill {
+    font-size: 0.66rem;
+    padding: 1px 6px;
+  }
 }
 
 @container mmh-root (max-width: 860px) {
