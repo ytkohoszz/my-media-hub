@@ -3405,35 +3405,162 @@ body.is-tablet .mmh-person-select {
   }
 }
 
-/* Minimalist Evening Watchlist Picker ("На вечер") */
+/* Unified 2-Tier Library & Watchlist Toolbar (Velocity 2.1.0) */
+.mmh-lib-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--trans-faint-20, var(--background-modifier-border));
+}
+
+.mmh-lib-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.mmh-lib-title-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-lib-clear-btn:not(.clickable-icon) {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.mmh-lib-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+:is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-catalog-toggle-btn:not(.clickable-icon),
+:is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-select-toggle-btn:not(.clickable-icon),
+:is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-evening-trigger:not(.clickable-icon) {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-s, 8px);
+  font-size: 0.77rem;
+  gap: 6px;
+}
+
+:is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-evening-trigger:not(.clickable-icon) {
+  background: var(--color-accent-4, color-mix(in oklab, var(--interactive-accent) 14%, transparent));
+  color: var(--color-accent-1, var(--interactive-accent));
+  font-weight: var(--font-semibold, 600);
+  box-shadow: inset 0 0 0 0.5px var(--color-accent-3, color-mix(in oklab, var(--interactive-accent) 38%, transparent));
+  transition: background-color 140ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease), transform 120ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-evening-trigger:not(.clickable-icon):hover:not(:disabled) {
+  background: color-mix(in oklab, var(--interactive-accent) 22%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--interactive-accent) 52%, transparent);
+}
+
+.mmh-lib-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.mmh-lib-filter-bar .mmh-seg {
+  flex: 0 0 auto;
+}
+
+.mmh-lib-selects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.mmh-lib-select {
+  width: auto;
+  min-width: 126px;
+  max-width: 210px;
+  height: 32px;
+  padding: 0 26px 0 10px;
+  font-size: 0.77rem;
+  font-weight: var(--font-semi-medium, 500);
+}
+
+.mmh-lib-search-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  min-width: 170px;
+  display: flex;
+  align-items: center;
+}
+
+.mmh-lib-search-ico {
+  position: absolute;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint, var(--text-muted));
+  pointer-events: none;
+  line-height: 0;
+}
+
+.mmh-lib-search-ico svg.svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.mmh-lib-search-input {
+  height: 32px;
+  width: 100%;
+  padding: 0 11px 0 30px;
+  font-size: 0.78rem;
+}
+
+/* Personalized Evening Watchlist Picker ("На вечер") */
 :is(.mmh-root, .mmh-modal-root) button.mmh-evening-trigger:not(.clickable-icon) {
-  height: 30px;
-  padding: 0 11px;
-  font-size: 0.76rem;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.77rem;
   gap: 6px;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-evening-trigger:not(.clickable-icon) svg.svg-icon {
-  width: 13px;
-  height: 13px;
+  width: 13.5px;
+  height: 13.5px;
 }
 
 .mmh-evening-strip {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 9px 12px;
+  gap: 14px;
+  padding: 11px 14px;
   margin-bottom: 14px;
   border-radius: var(--radius-m, 12px);
   background: var(--background-primary);
-  box-shadow: 0 0 0 0.5px var(--trans-faint-30, var(--background-modifier-border));
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, var(--interactive-accent) 34%, var(--trans-faint-30, var(--background-modifier-border))),
+    0 6px 20px rgba(0, 0, 0, 0.14);
 }
 
 .mmh-evening-thumb {
-  width: 44px;
+  width: 52px;
   aspect-ratio: 2 / 3;
-  border-radius: 6px;
+  border-radius: 7px;
   overflow: hidden;
   background: var(--background-secondary);
   box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
@@ -3451,8 +3578,8 @@ body.is-tablet .mmh-person-select {
 }
 
 .mmh-evening-thumb svg.svg-icon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   color: var(--text-muted);
 }
 
@@ -3460,13 +3587,14 @@ body.is-tablet .mmh-person-select {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .mmh-evening-title-row {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   min-width: 0;
 }
 
@@ -3475,7 +3603,7 @@ body.is-tablet .mmh-person-select {
   padding: 0;
   background: transparent;
   color: var(--color-base-100, var(--text-normal));
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: var(--font-semibold, 600);
   text-align: left;
   white-space: nowrap;
@@ -3494,6 +3622,27 @@ body.is-tablet .mmh-person-select {
   flex-shrink: 0;
 }
 
+.mmh-evening-match-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-1, var(--interactive-accent));
+  background: var(--color-accent-4, color-mix(in oklab, var(--interactive-accent) 14%, transparent));
+  box-shadow: inset 0 0 0 0.5px var(--color-accent-3, color-mix(in oklab, var(--interactive-accent) 34%, transparent));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mmh-evening-match-pill.is-cold-start {
+  color: var(--text-muted);
+  background: var(--trans-faint-08, var(--background-secondary));
+  box-shadow: inset 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
 .mmh-evening-meta {
   font-size: 0.76rem;
   color: var(--text-muted);
@@ -3502,10 +3651,72 @@ body.is-tablet .mmh-person-select {
   text-overflow: ellipsis;
 }
 
+.mmh-evening-reasons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: color-mix(in oklab, var(--color-accent-1, var(--interactive-accent)) 78%, var(--text-normal));
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mmh-evening-reasons-ico {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.mmh-evening-reasons-ico svg.svg-icon {
+  width: 12px;
+  height: 12px;
+}
+
 .mmh-evening-actions {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+@media (max-width: 960px) {
+  .mmh-lib-search-wrap {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .mmh-lib-selects {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mmh-lib-select {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .mmh-evening-reasons {
+    white-space: normal;
+  }
+}
+
+:is(body.is-mobile, body.is-tablet) .mmh-lib-select,
+:is(body.is-mobile, body.is-tablet) .mmh-lib-search-input {
+  height: 36px;
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-catalog-toggle-btn:not(.clickable-icon),
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-select-toggle-btn:not(.clickable-icon),
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) .mmh-lib-actions button.mmh-evening-trigger:not(.clickable-icon) {
+  height: 36px;
+}
+
+body.is-phone .mmh-lib-search-input {
+  font-size: 16px;
 }
 
 /* Visual Alternative Poster & Backdrop Gallery Modal */
