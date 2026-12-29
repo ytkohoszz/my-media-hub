@@ -7643,9 +7643,10 @@ body.is-phone .mmh-fin-grid {
 .mmh-music-modal-results {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-height: 240px;
+  gap: 6px;
+  max-height: min(400px, 52vh);
   overflow-y: auto;
+  padding: 2px 4px 2px 2px;
 }
 
 .mmh-music-search-hint {
@@ -7657,9 +7658,13 @@ body.is-phone .mmh-fin-grid {
 :is(.mmh-root, .mmh-modal-root) button.mmh-music-pick-row:not(.clickable-icon) {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  gap: 12px;
   width: 100%;
-  padding: 7px 10px;
+  min-height: 54px;
+  padding: 8px 12px;
   border-radius: var(--radius-s, 8px);
   background: var(--background-primary);
   box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
@@ -7672,8 +7677,8 @@ body.is-phone .mmh-fin-grid {
 }
 
 .mmh-music-pick-thumb {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 6px;
   overflow: hidden;
   display: flex;
@@ -7691,11 +7696,15 @@ body.is-phone .mmh-fin-grid {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .mmh-music-pick-info {
   flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .mmh-music-pick-title {
@@ -8670,9 +8679,12 @@ body.is-phone .mmh-fin-grid {
 .mmh-music-pick-row.is-action-row {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
+  flex-shrink: 0;
   gap: 10px;
   width: 100%;
-  padding: 7px 10px;
+  min-height: 54px;
+  padding: 8px 12px;
   border-radius: var(--radius-s, 8px);
   background: var(--background-primary);
   box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
@@ -9053,6 +9065,46 @@ body.is-phone .mmh-fin-grid {
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon) svg.svg-icon {
   width: 16px;
   height: 16px;
+}
+
+/* Dual pre-mounted Play/Pause icons — zero blink on click */
+.mmh-pb-ic-play,
+.mmh-pb-ic-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mmh-pb-ic-pause {
+  display: none;
+}
+
+.is-playing > .mmh-pb-ic-play,
+.is-playing > .mmh-tr-play-ico > .mmh-pb-ic-play,
+.is-playing > .mmh-tr-thumb-play-ico > .mmh-pb-ic-play {
+  display: none;
+}
+
+.is-playing > .mmh-pb-ic-pause,
+.is-playing > .mmh-tr-play-ico > .mmh-pb-ic-pause,
+.is-playing > .mmh-tr-thumb-play-ico > .mmh-pb-ic-pause {
+  display: inline-flex;
+}
+
+.mmh-sp-fs-queue-slot {
+  display: contents;
+}
+
+.mmh-dock-slot-unlinked,
+.mmh-dock-slot-queue,
+.mmh-dock-slot-bar {
+  display: contents;
+}
+
+.mmh-dock-slot-unlinked:empty,
+.mmh-dock-slot-queue:empty,
+.mmh-dock-slot-bar:empty {
+  display: none;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
@@ -9483,7 +9535,47 @@ body.is-phone .mmh-fin-grid {
   min-height: 38px;
 }
 
-:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
+:is(body.is-mobile, body.is-tablet) /* Dual pre-mounted Play/Pause icons — zero blink on click */
+.mmh-pb-ic-play,
+.mmh-pb-ic-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mmh-pb-ic-pause {
+  display: none;
+}
+
+.is-playing > .mmh-pb-ic-play,
+.is-playing > .mmh-tr-play-ico > .mmh-pb-ic-play,
+.is-playing > .mmh-tr-thumb-play-ico > .mmh-pb-ic-play {
+  display: none;
+}
+
+.is-playing > .mmh-pb-ic-pause,
+.is-playing > .mmh-tr-play-ico > .mmh-pb-ic-pause,
+.is-playing > .mmh-tr-thumb-play-ico > .mmh-pb-ic-pause {
+  display: inline-flex;
+}
+
+.mmh-sp-fs-queue-slot {
+  display: contents;
+}
+
+.mmh-dock-slot-unlinked,
+.mmh-dock-slot-queue,
+.mmh-dock-slot-bar {
+  display: contents;
+}
+
+.mmh-dock-slot-unlinked:empty,
+.mmh-dock-slot-queue:empty,
+.mmh-dock-slot-bar:empty {
+  display: none;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
   width: 42px;
   height: 42px;
 }
