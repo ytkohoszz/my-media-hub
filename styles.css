@@ -8941,14 +8941,15 @@ body.is-phone .mmh-fin-grid {
   flex-shrink: 0;
 }
 
-/* Spotify 3-zone Bottom Player Bar — 100% opaque, flush edge-to-edge */
+/* Spotify 3-zone Bottom Player Bar — 100% opaque, flush edge-to-edge, exact bilateral & vertical symmetry */
 .mmh-sp-player-bar {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.45fr) minmax(160px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 560px) minmax(0, 1fr);
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  padding: 11px 24px;
+  height: 76px;
+  padding: 0 24px;
   border-radius: 0;
   background: var(--background-secondary, #141518);
   box-shadow: 0 -1px 0 var(--trans-faint-25, var(--background-modifier-border));
@@ -8965,13 +8966,13 @@ body.is-phone .mmh-fin-grid {
 .mmh-sp-pb-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
 .mmh-sp-pb-thumb {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 6px;
   overflow: hidden;
   flex-shrink: 0;
@@ -9022,35 +9023,56 @@ body.is-phone .mmh-fin-grid {
   white-space: nowrap;
 }
 
+/* Exact vertical rhythm inside 76px bar: 12px top | 36px play | 12px gap | 4px track | 12px bottom */
 .mmh-sp-pb-center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  width: 100%;
   min-width: 0;
+  padding: 12px 0 6px;
+  gap: 6px;
 }
 
 .mmh-sp-pb-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  height: 36px;
+  gap: 12px;
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon) {
-  width: 30px;
-  height: 30px;
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon),
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):hover,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):active,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):focus,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):focus-visible {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
   border-radius: 999px;
-  background: transparent;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
   color: var(--text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 130ms var(--mmh-ease), background-color 130ms var(--mmh-ease);
+  flex-shrink: 0;
+  transition: color 130ms var(--mmh-ease), transform 110ms var(--mmh-ease);
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):hover {
   color: var(--text-normal);
-  background: var(--trans-faint-15, var(--background-modifier-hover));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):active {
+  transform: scale(0.92);
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn.is-accent:not(.clickable-icon) {
@@ -9107,46 +9129,83 @@ body.is-phone .mmh-fin-grid {
   display: none;
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
-  width: 34px;
-  height: 34px;
+/* Permanently crisp pure-white Play/Pause button (never darkens on hover/press/focus) */
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon),
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):hover,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):active,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):focus,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):focus-visible {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: none !important;
+  outline: none !important;
   border-radius: 999px;
-  background: var(--text-normal);
-  color: var(--background-primary);
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0d0e11 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08) !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 120ms var(--mmh-ease);
+  flex-shrink: 0;
+  transition: transform 110ms var(--mmh-ease);
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):hover {
-  transform: scale(1.06);
+  transform: scale(1.05);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):active {
+  transform: scale(0.96);
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) svg.svg-icon {
   width: 16px;
   height: 16px;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Optical centroid compensation for play triangle */
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) .mmh-pb-ic-play svg.svg-icon {
+  transform: translateX(1px);
 }
 
 .mmh-sp-pb-progress {
   display: flex;
   align-items: center;
-  gap: 8px;
+  height: 16px;
+  gap: 10px;
   width: 100%;
 }
 
 .mmh-sp-pb-time {
-  font-size: 0.7rem;
+  font-size: 0.71rem;
+  line-height: 16px;
+  height: 16px;
+  width: 36px;
+  flex: 0 0 36px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-  min-width: 32px;
-  text-align: center;
+}
+
+.mmh-sp-pb-progress > .mmh-sp-pb-time:first-child {
+  text-align: right;
+}
+
+.mmh-sp-pb-progress > .mmh-sp-pb-time:last-child {
+  text-align: left;
 }
 
 /* Thumb-free Apple/Spotify smooth scrub bars (no ball/knob on seek or volume) */
 .mmh-sp-scrub-hit {
   flex: 1 1 auto;
-  height: 20px;
+  height: 16px;
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -9194,7 +9253,7 @@ body.is-phone .mmh-fin-grid {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* Queue Popover */
@@ -9396,10 +9455,11 @@ body.is-phone .mmh-fin-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(280px, 1.4fr) minmax(180px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 600px) minmax(0, 1fr);
   align-items: center;
   gap: 18px;
-  padding: 14px 24px 20px;
+  height: 80px;
+  padding: 0 28px;
   background: rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -9413,11 +9473,6 @@ body.is-phone .mmh-fin-grid {
 .mmh-sp-fullscreen-overlay .mmh-sp-pb-artist,
 .mmh-sp-fullscreen-overlay .mmh-sp-pb-time {
   color: rgba(255, 255, 255, 0.65);
-}
-
-.mmh-sp-fullscreen-overlay button.mmh-sp-pb-play-btn:not(.clickable-icon) {
-  background: #fff;
-  color: #000;
 }
 
 /* Local Music Folder Modal */
@@ -9506,7 +9561,13 @@ body.is-phone .mmh-fin-grid {
 @container mmh-root (max-width: 820px) {
   .mmh-sp-player-bar {
     grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding: 10px 16px;
     gap: 10px;
+  }
+
+  .mmh-sp-pb-center {
+    padding: 2px 0;
   }
 
   .mmh-sp-pb-right {
@@ -9521,7 +9582,13 @@ body.is-phone .mmh-fin-grid {
 @media (max-width: 780px) {
   .mmh-sp-fs-bar {
     grid-template-columns: 1fr;
+    height: auto;
+    padding: 10px 16px;
     gap: 10px;
+  }
+
+  .mmh-sp-fs-bar .mmh-sp-pb-center {
+    padding: 2px 0;
   }
 
   .mmh-sp-pb-right {
@@ -9535,47 +9602,7 @@ body.is-phone .mmh-fin-grid {
   min-height: 38px;
 }
 
-:is(body.is-mobile, body.is-tablet) /* Dual pre-mounted Play/Pause icons — zero blink on click */
-.mmh-pb-ic-play,
-.mmh-pb-ic-pause {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mmh-pb-ic-pause {
-  display: none;
-}
-
-.is-playing > .mmh-pb-ic-play,
-.is-playing > .mmh-tr-play-ico > .mmh-pb-ic-play,
-.is-playing > .mmh-tr-thumb-play-ico > .mmh-pb-ic-play {
-  display: none;
-}
-
-.is-playing > .mmh-pb-ic-pause,
-.is-playing > .mmh-tr-play-ico > .mmh-pb-ic-pause,
-.is-playing > .mmh-tr-thumb-play-ico > .mmh-pb-ic-pause {
-  display: inline-flex;
-}
-
-.mmh-sp-fs-queue-slot {
-  display: contents;
-}
-
-.mmh-dock-slot-unlinked,
-.mmh-dock-slot-queue,
-.mmh-dock-slot-bar {
-  display: contents;
-}
-
-.mmh-dock-slot-unlinked:empty,
-.mmh-dock-slot-queue:empty,
-.mmh-dock-slot-bar:empty {
-  display: none;
-}
-
-:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
   width: 42px;
   height: 42px;
 }
