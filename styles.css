@@ -6927,57 +6927,93 @@ body.is-phone .mmh-fin-grid {
   flex-wrap: wrap;
 }
 
+/* Balanced Music Profile columns (prevents giant 300px favorite squares on ultrawide monitors) */
+.mmh-music-profile-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) minmax(280px, 1fr);
+  gap: 18px;
+  align-items: start;
+  max-width: 1200px;
+}
+
+@container mmh-root (max-width: 900px) {
+  .mmh-music-profile-columns {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+}
+
+.mmh-music-empty-muted {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
 /* Grids */
 .mmh-music-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 12px;
+  align-items: start;
 }
 
 .mmh-music-covers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(156px, 178px));
   gap: 14px;
   margin-top: 14px;
+  align-items: start;
 }
 
 .mmh-music-covers-grid.is-discog {
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 166px));
   gap: 12px;
   margin-top: 10px;
 }
 
 .mmh-music-artists-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(144px, 168px));
   gap: 14px;
   margin-top: 14px;
+  align-items: start;
 }
 
-/* Square 1:1 Album / Track Cover Card */
+/* Unified Spotify 1:1 Card (Albums, Tracks & Circular Artists share identical geometry!) */
 .mmh-music-cover-card {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
+  padding: 8px;
+  border-radius: var(--radius-m, 10px);
+  background: transparent;
+  transition: background-color 150ms var(--mmh-ease);
+}
+
+.mmh-music-cover-card:hover {
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
 }
 
 .mmh-music-cover-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius-m, 10px);
+  border-radius: 8px;
   overflow: hidden;
   background: var(--background-primary);
-  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
   cursor: pointer;
-  transition: transform 160ms var(--mmh-ease), box-shadow 160ms var(--mmh-ease);
+  transition: transform 160ms var(--mmh-ease);
+}
+
+.mmh-music-cover-frame.is-round {
+  border-radius: 999px;
 }
 
 .mmh-music-cover-frame:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1px var(--color-accent-3, var(--interactive-accent)), 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 
 .mmh-music-img {
@@ -8454,5 +8490,162 @@ body.is-phone .mmh-fin-grid {
 
   .mmh-sp-action-extras {
     margin-left: 0;
+  }
+}
+
+
+/* ==========================================================================
+   Stage 3 — Spotify 2×2 Mosaic Playlists, Lists, Battle Arena & Music Stats
+   ========================================================================== */
+
+.mmh-sp-mosaic-4 {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+}
+
+.mmh-sp-mosaic-4 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-music-lists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.mmh-music-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 150ms var(--mmh-ease), box-shadow 150ms var(--mmh-ease);
+}
+
+.mmh-music-list-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--color-accent-3, var(--interactive-accent));
+}
+
+.mmh-music-list-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.mmh-music-list-strip-cell {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+.mmh-music-list-strip-cell .mmh-music-fallback svg.svg-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.mmh-sp-list-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-normal);
+}
+
+.mmh-music-pick-row.is-action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
+}
+
+/* Music Battle Modal */
+.mmh-battle-prog-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--trans-faint-15, var(--background-secondary));
+  overflow: hidden;
+}
+
+.mmh-battle-prog-fill {
+  height: 100%;
+  background: var(--interactive-accent);
+  border-radius: 999px;
+  transition: width 180ms var(--mmh-ease);
+}
+
+.mmh-music-battle-arena {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-music-battle-card:not(.clickable-icon) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-m, 12px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  text-align: center;
+  transition: transform 140ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-music-battle-card:not(.clickable-icon):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+.mmh-music-battle-img {
+  width: 148px;
+  height: 148px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-secondary);
+}
+
+.mmh-music-battle-img.is-round {
+  border-radius: 999px;
+}
+
+.mmh-music-battle-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mmh-music-battle-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.mmh-music-battle-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .mmh-music-battle-arena {
+    grid-template-columns: 1fr;
   }
 }
