@@ -8386,7 +8386,7 @@ body.is-phone .mmh-fin-grid {
 }
 
 /* Solid crimson filled hearts across music controls */
-:is(.mmh-root, .mmh-modal-root) :is(button.mmh-sp-pb-icon-btn.is-liked, button.mmh-sp-icon-circle.is-liked):not(.clickable-icon),
+:is(.mmh-root, .mmh-modal-root) :is(button.mmh-sp-pb-icon-btn.is-liked, button.mmh-sp-icon-circle.is-liked, button.mmh-icon-action.mmh-icon-liked):not(.clickable-icon),
 .mmh-icon-liked {
   color: #ef4444;
 }
@@ -8511,7 +8511,13 @@ body.is-phone .mmh-fin-grid {
 
 /* Spotify Full Tracks Table Columns */
 .mmh-track-row.is-spotify-tracks {
-  grid-template-columns: 30px minmax(0, 2.2fr) minmax(0, 1.3fr) 108px 78px 92px 52px;
+  grid-template-columns: 30px minmax(0, 2.2fr) minmax(0, 1.3fr) 108px 72px 44px 52px;
+}
+
+.mmh-track-row.is-spotify-tracks > .mmh-tr-plays,
+.mmh-track-row.is-spotify-tracks > .mmh-tr-rate {
+  min-width: 0;
+  overflow: hidden;
 }
 
 .mmh-track-row.is-album-tl {
