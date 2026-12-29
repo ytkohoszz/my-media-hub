@@ -6927,20 +6927,48 @@ body.is-phone .mmh-fin-grid {
   flex-wrap: wrap;
 }
 
-/* Balanced Music Profile columns (prevents giant 300px favorite squares on ultrawide monitors) */
+/* Full-width responsive 3-column Music Profile Bento (flush with header, compact 1:1 favorites) */
 .mmh-music-profile-columns {
   display: grid;
-  grid-template-columns: minmax(0, 740px) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1.36fr) minmax(250px, 0.82fr) minmax(250px, 0.82fr);
   gap: 18px;
   align-items: start;
-  max-width: 1200px;
+  width: 100%;
+  max-width: none;
 }
 
-@container mmh-root (max-width: 900px) {
+@container mmh-root (max-width: 1280px) {
+  .mmh-music-profile-columns {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+  }
+  .mmh-music-profile-columns > .mmh-col-stack.is-main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .mmh-music-profile-columns > .mmh-col-stack.is-mid,
+  .mmh-music-profile-columns > .mmh-col-stack.is-side {
+    grid-column: 2;
+  }
+}
+
+@container mmh-root (max-width: 880px) {
   .mmh-music-profile-columns {
     grid-template-columns: minmax(0, 1fr);
-    max-width: none;
   }
+  .mmh-music-profile-columns > .mmh-col-stack.is-main,
+  .mmh-music-profile-columns > .mmh-col-stack.is-mid,
+  .mmh-music-profile-columns > .mmh-col-stack.is-side {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.mmh-music-local-side-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .mmh-music-empty-muted {
@@ -8339,11 +8367,18 @@ body.is-phone .mmh-fin-grid {
 }
 
 .mmh-music-artist-name-row {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
+  justify-content: flex-start;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+}
+
+:is(.mmh-root, .mmh-modal-root) .mmh-music-artist-name-row button.mmh-music-card-title:not(.clickable-icon) {
+  width: auto;
   max-width: 100%;
+  flex: 0 1 auto;
 }
 
 /* Band Members Chips (Stage 2) */
@@ -8648,4 +8683,709 @@ body.is-phone .mmh-fin-grid {
   .mmh-music-battle-arena {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ==========================================================================
+   Stage 4 — Local Music Folder Modal, Spotify Player Bar & Fullscreen View
+   ========================================================================== */
+
+.mmh-sp-plays-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Interactive Track Row Play/Pause Cell */
+:is(.mmh-root, .mmh-modal-root) button.mmh-tr-play-cell:not(.clickable-icon) {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-faint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-tr-play-cell .mmh-tr-play-ico {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.mmh-tr-play-cell .mmh-tr-play-ico svg.svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.mmh-track-row:hover .mmh-tr-play-cell .mmh-tr-num-txt,
+.mmh-tr-play-cell.is-active .mmh-tr-num-txt {
+  display: none;
+}
+
+.mmh-track-row:hover .mmh-tr-play-cell .mmh-tr-play-ico,
+.mmh-tr-play-cell.is-active .mmh-tr-play-ico {
+  display: inline-flex;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-tr-play-cell.is-active:not(.clickable-icon),
+.mmh-track-row.is-playing .mmh-tr-title-btn {
+  color: var(--color-accent-1, #1db954);
+}
+
+.mmh-track-row.is-playing {
+  background: color-mix(in oklab, var(--interactive-accent) 9%, transparent);
+}
+
+.mmh-tr-play-cell.has-file .mmh-tr-num-txt {
+  color: var(--text-muted);
+}
+
+.mmh-tr-thumb-play {
+  position: relative;
+  cursor: pointer;
+}
+
+.mmh-tr-thumb-play-ico {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.52);
+  color: #fff;
+}
+
+.mmh-tr-thumb-play-ico svg.svg-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.mmh-sp-mini-track-row:hover .mmh-tr-thumb-play-ico,
+.mmh-sp-mini-track-row.is-playing .mmh-tr-thumb-play-ico {
+  display: flex;
+}
+
+/* Sticky Bottom Player Dock */
+.mmh-sp-player-dock {
+  position: sticky;
+  bottom: 8px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Contextual Unlinked Track Bar */
+.mmh-sp-unlinked-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: calc(var(--radius-m, 12px) + 2px);
+  background: color-mix(in oklab, var(--background-primary) 94%, var(--interactive-accent));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.34),
+    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-sp-unlinked-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mmh-sp-unlinked-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+.mmh-sp-unlinked-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--trans-faint-15, var(--background-secondary));
+}
+
+.mmh-sp-unlinked-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Spotify 3-zone Bottom Player Bar */
+.mmh-sp-player-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.45fr) minmax(160px, 0.9fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: calc(var(--radius-m, 12px) + 2px);
+  background: color-mix(in oklab, var(--background-primary) 92%, #000);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.42),
+    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-sp-pb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mmh-sp-pb-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: var(--background-secondary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.mmh-sp-pb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-sp-pb-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-title:not(.clickable-icon) {
+  padding: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-title:not(.clickable-icon):hover {
+  text-decoration: underline;
+}
+
+.mmh-sp-pb-artist {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mmh-sp-pb-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mmh-sp-pb-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon) {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 130ms var(--mmh-ease), background-color 130ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon):hover {
+  color: var(--text-normal);
+  background: var(--trans-faint-15, var(--background-modifier-hover));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn.is-accent:not(.clickable-icon) {
+  color: var(--color-accent-1, #1db954);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn.is-liked:not(.clickable-icon) {
+  color: var(--mmh-heart-color, #e06c75);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon) svg.svg-icon {
+  width: 16px;
+  height: 16px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--text-normal);
+  color: var(--background-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon):hover {
+  transform: scale(1.06);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) svg.svg-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.mmh-sp-pb-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.mmh-sp-pb-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 32px;
+  text-align: center;
+}
+
+.mmh-sp-pb-slider {
+  --mmh-range-pct: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--text-normal) var(--mmh-range-pct),
+    var(--trans-faint-25, rgba(255, 255, 255, 0.22)) var(--mmh-range-pct)
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.mmh-sp-pb-slider.is-vol {
+  max-width: 96px;
+}
+
+.mmh-sp-pb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--text-normal);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.mmh-sp-pb-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Queue Popover */
+.mmh-sp-queue-popover {
+  align-self: flex-end;
+  width: min(340px, 92vw);
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: calc(var(--radius-m, 12px) + 2px);
+  background: var(--background-primary);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-sp-queue-popover.is-fs {
+  position: absolute;
+  right: 24px;
+  bottom: 92px;
+  z-index: 6;
+  background: rgba(20, 22, 26, 0.92);
+  color: #fff;
+}
+
+.mmh-sp-queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 2px 6px 8px;
+}
+
+.mmh-sp-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-queue-row:not(.clickable-icon) {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-queue-row:not(.clickable-icon):hover {
+  background: var(--trans-faint-15, var(--background-modifier-hover));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-queue-row.is-active:not(.clickable-icon) .mmh-sp-queue-title {
+  color: var(--color-accent-1, #1db954);
+}
+
+.mmh-sp-queue-idx {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.mmh-sp-queue-info {
+  min-width: 0;
+}
+
+.mmh-sp-queue-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mmh-sp-queue-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Spotify Fullscreen Now-Playing Overlay (mounted on document.body) */
+.mmh-sp-fullscreen-overlay {
+  --mmh-top-safe: 42px;
+  --mmh-fs-ambient-rgb: 44, 18, 22;
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: var(--mmh-top-safe);
+  background: rgb(var(--mmh-fs-ambient-rgb));
+  color: #f5f5f5;
+  overflow: hidden;
+}
+
+.mmh-sp-fs-bg-blur {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(95px) saturate(1.5) brightness(0.42);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mmh-sp-fs-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--mmh-fs-ambient-rgb), 0.35) 0%,
+    rgba(10, 10, 12, 0.78) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mmh-sp-fs-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.mmh-sp-fs-context {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mmh-sp-fs-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-fs-icon-btn:not(.clickable-icon) {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-fs-icon-btn:not(.clickable-icon):hover,
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-fs-icon-btn.is-active:not(.clickable-icon) {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.mmh-sp-fs-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  min-height: 0;
+}
+
+.mmh-sp-fs-cover {
+  width: min(460px, 50vh, 80vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58);
+}
+
+.mmh-sp-fs-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mmh-sp-fs-bar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(280px, 1.4fr) minmax(180px, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px 20px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mmh-sp-fullscreen-overlay .mmh-sp-pb-title,
+.mmh-sp-fullscreen-overlay .mmh-sp-pb-icon-btn {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mmh-sp-fullscreen-overlay .mmh-sp-pb-artist,
+.mmh-sp-fullscreen-overlay .mmh-sp-pb-time {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.mmh-sp-fullscreen-overlay button.mmh-sp-pb-play-btn:not(.clickable-icon) {
+  background: #fff;
+  color: #000;
+}
+
+.mmh-sp-fullscreen-overlay .mmh-sp-pb-slider {
+  background: linear-gradient(
+    90deg,
+    #fff var(--mmh-range-pct),
+    rgba(255, 255, 255, 0.25) var(--mmh-range-pct)
+  );
+}
+
+.mmh-sp-fullscreen-overlay .mmh-sp-pb-slider::-webkit-slider-thumb {
+  background: #fff;
+}
+
+/* Local Music Folder Modal */
+.mmh-local-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-local-folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mmh-local-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-local-folder-ico {
+  color: var(--text-muted);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mmh-local-folder-path {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mmh-local-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mmh-local-add-row .mmh-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mmh-local-struct-hint {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  font-family: var(--font-monospace, monospace);
+}
+
+.mmh-local-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mmh-local-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-local-stat-pill.is-accent {
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+  color: var(--color-accent-1, var(--text-accent));
+  box-shadow: none;
+}
+
+/* Responsive & Touch */
+@container mmh-root (max-width: 820px) {
+  .mmh-sp-player-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mmh-sp-pb-right {
+    justify-content: center;
+  }
+
+  .mmh-sp-unlinked-bar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 780px) {
+  .mmh-sp-fs-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mmh-sp-pb-right {
+    justify-content: center;
+  }
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon),
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-sp-fs-icon-btn:not(.clickable-icon) {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-play-btn:not(.clickable-icon) {
+  width: 42px;
+  height: 42px;
+}
+
+.is-spinning {
+  display: inline-flex;
+  animation: mmh-spin 900ms linear infinite;
+}
+
+@keyframes mmh-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
