@@ -110,17 +110,30 @@
   cursor: pointer;
 }
 
-/* Navigation Bar inside Plugin Workspace */
+/* Navigation Bar inside Plugin Workspace — full width, never clips labels */
+.mmh-root.mmh-root,
+.my-eco-shell-pane.is-media-pane .mmh-root.mmh-root {
+  width: 100%;
+  max-width: none;
+}
+
 .mmh-subnav-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 8px;
-  padding: 7px 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 7px 12px;
   background: var(--trans-faint-05, var(--background-secondary));
   border-radius: var(--radius-ml, 14px);
   box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-subnav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .mmh-tabs {
@@ -128,14 +141,24 @@
   align-items: center;
   flex: 1 1 auto;
   min-width: 0;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  gap: 2px;
+  flex-wrap: wrap;
+  gap: 3px;
 }
 
-.mmh-tabs::-webkit-scrollbar {
-  display: none;
+@container mmh-root (max-width: 1080px) {
+  .mmh-subnav-bar {
+    gap: 8px;
+  }
+
+  .mmh-subnav-sep {
+    display: none;
+  }
+
+  .mmh-tabs {
+    order: 3;
+    flex-basis: 100%;
+    padding-top: 2px;
+  }
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-tab-btn:not(.clickable-icon) {
@@ -7654,4 +7677,782 @@ body.is-phone .mmh-fin-grid {
 
 :is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-music-play-plus:not(.clickable-icon) {
   min-width: 40px;
+}
+
+
+/* ==========================================================================
+   Spotify-Inspired Music Experience & Stage 2 Artist Dossier
+   ========================================================================== */
+
+/* Omnibox Search Bar + Recent Searches Popover */
+.mmh-sp-omnibox-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  position: relative;
+  z-index: 30;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-circle-nav-btn:not(.clickable-icon) {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--trans-faint-05, var(--background-secondary));
+  color: var(--text-muted);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--mmh-ease), color 140ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-circle-nav-btn:not(.clickable-icon):hover:not(:disabled) {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-circle-nav-btn.is-active:not(.clickable-icon) {
+  color: var(--color-accent-1, var(--text-accent));
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-circle-nav-btn:not(.clickable-icon):disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mmh-sp-search-shell {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 580px;
+  min-width: 0;
+}
+
+.mmh-sp-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 12px 0 14px;
+  border-radius: 999px;
+  background: var(--trans-faint-05, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  transition: box-shadow 150ms var(--mmh-ease), background-color 150ms var(--mmh-ease);
+}
+
+.mmh-sp-search-pill:focus-within {
+  background: var(--background-primary);
+  box-shadow: 0 0 0 1.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+.mmh-sp-search-ico {
+  color: var(--text-muted);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mmh-sp-search-ico svg.svg-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.mmh-root input.mmh-sp-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 0.88rem;
+  box-shadow: none;
+  padding: 0;
+  height: 100%;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-search-clear:not(.clickable-icon) {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-search-clear:not(.clickable-icon):hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.mmh-sp-recent-popover-host {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: none;
+}
+
+.mmh-sp-recent-popover {
+  padding: 10px 8px;
+  border-radius: calc(var(--radius-m, 12px) + 2px);
+  background: var(--background-primary);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.32),
+    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  max-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mmh-sp-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 8px;
+}
+
+.mmh-sp-recent-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.mmh-sp-recent-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border-radius: var(--radius-s, 8px);
+  cursor: pointer;
+  transition: background-color 120ms var(--mmh-ease);
+}
+
+.mmh-sp-recent-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.mmh-sp-recent-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--background-secondary);
+}
+
+.mmh-sp-recent-thumb.is-round {
+  border-radius: 999px;
+}
+
+.mmh-sp-recent-thumb .mmh-music-initials {
+  font-size: 0.92rem;
+}
+
+.mmh-sp-recent-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mmh-sp-recent-name-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mmh-sp-recent-name {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mmh-sp-verified-dot {
+  display: inline-flex;
+  color: var(--color-accent-1, #1db954);
+  flex-shrink: 0;
+}
+
+.mmh-sp-verified-dot svg.svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.mmh-sp-recent-sub-row,
+.mmh-sp-track-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mmh-sp-explicit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  background: var(--text-muted);
+  color: var(--background-primary);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-recent-remove:not(.clickable-icon) {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-faint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-recent-remove:not(.clickable-icon):hover {
+  color: var(--text-normal);
+  background: var(--trans-faint-15, var(--background-modifier-active-hover));
+}
+
+/* Search Stage */
+.mmh-sp-search-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mmh-sp-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pill-btn:not(.clickable-icon) {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-pill-btn.is-active:not(.clickable-icon) {
+  background: var(--text-normal);
+  color: var(--background-primary);
+  box-shadow: none;
+}
+
+.mmh-sp-section-h {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-normal);
+}
+
+.mmh-sp-search-top-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 38%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.mmh-sp-search-col {
+  min-width: 0;
+}
+
+.mmh-sp-top-result-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--radius-m, 12px);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  cursor: pointer;
+  transition: background-color 150ms var(--mmh-ease), transform 150ms var(--mmh-ease);
+}
+
+.mmh-sp-top-result-card:hover {
+  background: var(--background-modifier-hover);
+  transform: translateY(-1px);
+}
+
+.mmh-sp-top-result-img {
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  background: var(--background-secondary);
+}
+
+.mmh-sp-top-result-img.is-round {
+  border-radius: 999px;
+}
+
+.mmh-sp-top-result-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text-normal);
+  padding-right: 52px;
+}
+
+.mmh-sp-top-result-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mmh-sp-top-result-card .mmh-sp-play-circle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+
+.mmh-sp-songs-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mmh-sp-mini-track-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 46px 76px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s, 8px);
+  transition: background-color 120ms var(--mmh-ease);
+}
+
+.mmh-sp-mini-track-row:hover {
+  background: var(--background-primary);
+}
+
+/* Spotify Hero & Action Bar (Screenshot 1) */
+.mmh-sp-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mmh-sp-hero {
+  position: relative;
+  border-radius: calc(var(--radius-ml, 14px) + 2px);
+  overflow: hidden;
+  padding: 28px 28px 24px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--interactive-accent) 28%, var(--background-secondary)),
+    var(--background-secondary)
+  );
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-sp-hero-bg-blur {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  object-fit: cover;
+  filter: blur(42px) saturate(1.35);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.mmh-sp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    color-mix(in oklab, var(--background-secondary) 82%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.mmh-sp-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.mmh-sp-hero-cover {
+  width: 192px;
+  height: 192px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--background-primary);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+}
+
+.mmh-sp-hero-cover.is-round {
+  border-radius: 999px;
+}
+
+.mmh-sp-hero-cover .mmh-music-initials {
+  font-size: 3.1rem;
+}
+
+.mmh-sp-hero-meta {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmh-sp-hero-type {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-normal);
+  opacity: 0.85;
+}
+
+.mmh-sp-hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--text-normal);
+  word-break: break-word;
+}
+
+.mmh-sp-hero-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-hero-artist-inline:not(.clickable-icon) {
+  padding: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-weight: 700;
+  font-size: inherit;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-hero-artist-inline:not(.clickable-icon):hover {
+  text-decoration: underline;
+}
+
+.mmh-sp-hero-label {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+/* Action Bar */
+.mmh-sp-action-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 6px 4px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-play-circle:not(.clickable-icon) {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--interactive-accent) 42%, transparent);
+  transition: transform 120ms var(--mmh-ease), opacity 120ms var(--mmh-ease);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-play-circle:not(.clickable-icon) svg.svg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-play-circle.is-secondary:not(.clickable-icon) {
+  background: var(--background-primary);
+  color: var(--color-accent-1, var(--text-accent));
+  box-shadow: inset 0 0 0 1.5px var(--color-accent-3, var(--interactive-accent));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-play-circle:not(.clickable-icon):hover {
+  transform: scale(1.05);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-follow-pill:not(.clickable-icon) {
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--trans-faint-25, var(--text-muted));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-follow-pill.is-active:not(.clickable-icon) {
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+  color: var(--color-accent-1, var(--text-accent));
+  box-shadow: inset 0 0 0 1px var(--color-accent-3, var(--interactive-accent));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-icon-circle:not(.clickable-icon) {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--trans-faint-05, var(--background-secondary));
+  color: var(--text-muted);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-icon-circle:not(.clickable-icon):hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-icon-circle.is-liked:not(.clickable-icon) {
+  color: var(--mmh-heart-color, #e06c75);
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-icon-circle.is-accent:not(.clickable-icon) {
+  color: var(--color-accent-1, var(--text-accent));
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+}
+
+.mmh-sp-plays-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-right: 4px;
+}
+
+.mmh-sp-rating-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--trans-faint-05, var(--background-secondary));
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-sp-action-extras {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.mmh-sp-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 28px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-sp-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mmh-music-artist-name-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+/* Band Members Chips (Stage 2) */
+.mmh-music-members-sec {
+  margin-top: 14px;
+}
+
+.mmh-music-members-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-music-member-chip:not(.clickable-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 4px;
+  border-radius: 999px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 0.78rem;
+  font-weight: 500;
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+:is(.mmh-root, .mmh-modal-root) button.mmh-music-member-chip:not(.clickable-icon):hover {
+  background: var(--color-accent-4, var(--background-modifier-active-hover));
+  color: var(--color-accent-1, var(--text-accent));
+}
+
+.mmh-music-member-init {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: var(--trans-faint-15, var(--background-secondary));
+  color: var(--text-muted);
+}
+
+.mmh-music-disc-head {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Spotify Full Tracks Table Columns */
+.mmh-track-row.is-spotify-tracks {
+  grid-template-columns: 30px minmax(0, 2.2fr) minmax(0, 1.3fr) 108px 78px 92px 52px;
+}
+
+.mmh-track-row.is-album-tl {
+  grid-template-columns: 28px minmax(0, 1fr) 82px 54px;
+}
+
+.mmh-tr-date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-tr-dur.is-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mmh-tr-dur.is-icon svg.svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Metadata Editor Modal */
+.mmh-music-meta-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mmh-music-meta-preview {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-secondary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-music-meta-preview.is-round {
+  border-radius: 999px;
+}
+
+.mmh-music-meta-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mmh-music-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-normal);
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@container mmh-root (max-width: 920px) {
+  .mmh-sp-detail-grid,
+  .mmh-sp-search-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mmh-track-row.is-spotify-tracks {
+    grid-template-columns: 26px minmax(0, 1.8fr) 74px 50px;
+  }
+
+  .mmh-track-row.is-spotify-tracks .mmh-tr-album,
+  .mmh-track-row.is-spotify-tracks .mmh-tr-date,
+  .mmh-track-row.is-spotify-tracks .mmh-tr-rate {
+    display: none;
+  }
+}
+
+@container mmh-root (max-width: 640px) {
+  .mmh-sp-hero {
+    padding: 18px 16px;
+  }
+
+  .mmh-sp-hero-cover {
+    width: 132px;
+    height: 132px;
+  }
+
+  .mmh-sp-action-extras {
+    margin-left: 0;
+  }
 }
