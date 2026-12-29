@@ -8126,6 +8126,11 @@ body.is-phone .mmh-fin-grid {
   gap: 14px;
 }
 
+/* Keep compact music buttons snug instead of stretching full-width via mmh-btn-xs */
+:is(.mmh-sp-action-bar, .mmh-music-head-tools, .mmh-sp-unlinked-actions, .mmh-local-quick-actions, .mmh-local-add-row) button.mmh-btn-xs:not(.clickable-icon) {
+  flex: 0 0 auto;
+}
+
 .mmh-sp-hero {
   position: relative;
   border-radius: calc(var(--radius-ml, 14px) + 2px);
@@ -8136,7 +8141,54 @@ body.is-phone .mmh-fin-grid {
     color-mix(in oklab, var(--interactive-accent) 28%, var(--background-secondary)),
     var(--background-secondary)
   );
-  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+/* Apple Liquid Glass rating capsule inside Hero Banner */
+.mmh-sp-hero-rating-glass {
+  margin-left: auto;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.theme-light .mmh-sp-hero-rating-glass {
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.mmh-sp-hero-rating-glass .mmh-rating-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 24px;
+  text-align: center;
+}
+
+.mmh-sp-hero-rating-glass .mmh-star-unit {
+  width: 24px;
+  height: 24px;
+}
+
+.mmh-sp-hero-rating-glass .mmh-star-svg {
+  width: 20px;
+  height: 20px;
 }
 
 .mmh-sp-hero-bg-blur {
@@ -8312,8 +8364,15 @@ body.is-phone .mmh-fin-grid {
   background: var(--background-modifier-hover);
 }
 
-:is(.mmh-root, .mmh-modal-root) button.mmh-sp-icon-circle.is-liked:not(.clickable-icon) {
-  color: var(--mmh-heart-color, #e06c75);
+/* Solid crimson filled hearts across music controls */
+:is(.mmh-root, .mmh-modal-root) :is(button.mmh-sp-pb-icon-btn.is-liked, button.mmh-sp-icon-circle.is-liked):not(.clickable-icon),
+.mmh-icon-liked {
+  color: #ef4444;
+}
+
+:is(.mmh-sp-pb-icon-btn.is-liked, .mmh-sp-icon-circle.is-liked, .mmh-icon-liked) svg.svg-icon {
+  fill: currentColor;
+  stroke: currentColor;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-icon-circle.is-accent:not(.clickable-icon) {
@@ -8771,30 +8830,53 @@ body.is-phone .mmh-fin-grid {
   display: flex;
 }
 
-/* Sticky Bottom Player Dock */
-.mmh-sp-player-dock {
-  position: sticky;
-  bottom: 8px;
-  z-index: 45;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
+/* Viewport-Pinned Solid Opaque Bottom Player Dock (never lets content bleed underneath) */
+.mmh-root.has-active-player {
+  padding-bottom: 108px;
 }
 
-/* Contextual Unlinked Track Bar */
+.mmh-sp-player-dock-host {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.mmh-sp-player-dock-host:empty {
+  display: none;
+}
+
+.mmh-sp-player-dock-host > * {
+  pointer-events: auto;
+}
+
+/* Failsafe when embedded pane is inactive in my-dashboard-hubs */
+.my-eco-shell-body:not(:has(> .my-eco-shell-pane.is-media-pane.is-active)) > .mmh-sp-player-dock-host {
+  display: none !important;
+}
+
+/* Contextual Unlinked Track Bar — 100% opaque, flush */
 .mmh-sp-unlinked-bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 12px;
-  border-radius: calc(var(--radius-m, 12px) + 2px);
-  background: color-mix(in oklab, var(--background-primary) 94%, var(--interactive-accent));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.34),
-    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  width: 100%;
+  padding: 9px 24px;
+  border-radius: 0;
+  background: var(--background-secondary, #16171a);
+  box-shadow: 0 -1px 0 var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.theme-dark .mmh-sp-unlinked-bar {
+  background: #17181c;
+}
+
+.theme-light .mmh-sp-unlinked-bar {
+  background: #f3f4f6;
 }
 
 .mmh-sp-unlinked-info {
@@ -8835,20 +8917,25 @@ body.is-phone .mmh-fin-grid {
   flex-shrink: 0;
 }
 
-/* Spotify 3-zone Bottom Player Bar */
+/* Spotify 3-zone Bottom Player Bar — 100% opaque, flush edge-to-edge */
 .mmh-sp-player-bar {
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.45fr) minmax(160px, 0.9fr);
+  grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.45fr) minmax(160px, 0.9fr);
   align-items: center;
   gap: 14px;
-  padding: 10px 16px;
-  border-radius: calc(var(--radius-m, 12px) + 2px);
-  background: color-mix(in oklab, var(--background-primary) 92%, #000);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.42),
-    0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+  width: 100%;
+  padding: 11px 24px;
+  border-radius: 0;
+  background: var(--background-secondary, #141518);
+  box-shadow: 0 -1px 0 var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.theme-dark .mmh-sp-player-bar {
+  background: #141518;
+}
+
+.theme-light .mmh-sp-player-bar {
+  background: #f4f5f7;
 }
 
 .mmh-sp-pb-left {
@@ -8876,9 +8963,11 @@ body.is-phone .mmh-fin-grid {
   display: block;
 }
 
+/* Heart sits immediately next to track title instead of floating far right */
 .mmh-sp-pb-meta {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: calc(100% - 92px);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -8944,8 +9033,9 @@ body.is-phone .mmh-fin-grid {
   color: var(--color-accent-1, #1db954);
 }
 
+/* Avoid duplicate un-styled color override on player bar heart */
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn.is-liked:not(.clickable-icon) {
-  color: var(--mmh-heart-color, #e06c75);
+  color: #ef4444;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-sp-pb-icon-btn:not(.clickable-icon) svg.svg-icon {
@@ -8989,35 +9079,51 @@ body.is-phone .mmh-fin-grid {
   text-align: center;
 }
 
-.mmh-sp-pb-slider {
-  --mmh-range-pct: 0%;
-  -webkit-appearance: none;
-  appearance: none;
+/* Thumb-free Apple/Spotify smooth scrub bars (no ball/knob on seek or volume) */
+.mmh-sp-scrub-hit {
   flex: 1 1 auto;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.mmh-sp-scrub-hit.is-vol {
+  flex: 0 0 92px;
+  width: 92px;
+}
+
+.mmh-sp-scrub-track {
+  position: relative;
+  width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--text-normal) var(--mmh-range-pct),
-    var(--trans-faint-25, rgba(255, 255, 255, 0.22)) var(--mmh-range-pct)
-  );
-  outline: none;
-  cursor: pointer;
+  overflow: hidden;
+  background: var(--trans-faint-25, rgba(255, 255, 255, 0.18));
+  transition: height 130ms var(--mmh-ease);
 }
 
-.mmh-sp-pb-slider.is-vol {
-  max-width: 96px;
+.mmh-sp-scrub-hit:hover .mmh-sp-scrub-track,
+.mmh-sp-scrub-hit.is-dragging .mmh-sp-scrub-track {
+  height: 6px;
 }
 
-.mmh-sp-pb-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 11px;
-  height: 11px;
+.mmh-sp-scrub-fill {
+  height: 100%;
+  width: 0%;
   border-radius: 999px;
   background: var(--text-normal);
-  cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.mmh-sp-fullscreen-overlay .mmh-sp-scrub-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mmh-sp-fullscreen-overlay .mmh-sp-scrub-fill {
+  background: #fff;
 }
 
 .mmh-sp-pb-right {
@@ -9030,6 +9136,8 @@ body.is-phone .mmh-fin-grid {
 /* Queue Popover */
 .mmh-sp-queue-popover {
   align-self: flex-end;
+  margin-right: 16px;
+  margin-bottom: 8px;
   width: min(340px, 92vw);
   max-height: 300px;
   display: flex;
@@ -9246,18 +9354,6 @@ body.is-phone .mmh-fin-grid {
 .mmh-sp-fullscreen-overlay button.mmh-sp-pb-play-btn:not(.clickable-icon) {
   background: #fff;
   color: #000;
-}
-
-.mmh-sp-fullscreen-overlay .mmh-sp-pb-slider {
-  background: linear-gradient(
-    90deg,
-    #fff var(--mmh-range-pct),
-    rgba(255, 255, 255, 0.25) var(--mmh-range-pct)
-  );
-}
-
-.mmh-sp-fullscreen-overlay .mmh-sp-pb-slider::-webkit-slider-thumb {
-  background: #fff;
 }
 
 /* Local Music Folder Modal */
