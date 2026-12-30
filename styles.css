@@ -9766,36 +9766,116 @@ body.is-phone .mmh-fin-grid {
   display: block;
 }
 
-.mmh-score-ring-val {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-weight: 700;
+.mmh-score-ring-svg-text {
+  fill: #ffffff;
+  font-family: "Raveo", var(--font-interface, -apple-system, BlinkMacSystemFont, sans-serif);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-  padding-left: 1px;
-  line-height: 1;
+  letter-spacing: -0.02em;
   user-select: none;
 }
 
-.mmh-score-ring-val.is-locked {
-  color: rgba(255, 255, 255, 0.45);
+.mmh-score-ring-svg-text.is-locked {
+  fill: rgba(255, 255, 255, 0.45);
 }
 
-.mmh-score-ring-val:not(.is-locked) {
-  transform: translateY(0.11em);
+/* Quick Track Rating Button & Floating Glass Popover (All Platforms) */
+:is(.mmh-root, .mmh-modal-root) button.mmh-sp-rate-btn.is-rated:not(.clickable-icon),
+body.is-phone .mmh-sp-player-dock-host.mmh-modal-root button.mmh-sp-mp-btn.mmh-sp-rate-btn.is-rated:not(.clickable-icon) {
+  color: var(--mmh-star-color, #4aab80);
 }
 
-.mmh-score-ring-pct {
-  font-size: 0.54em;
+:is(button.mmh-sp-rate-btn.is-rated, .mmh-sp-mp-btn.mmh-sp-rate-btn.is-rated) svg.svg-icon {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+@keyframes mmh-rate-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mmh-sp-rate-popover.mmh-modal-root {
+  position: fixed;
+  z-index: 10050;
+  width: auto !important;
+  max-width: calc(100vw - 24px);
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(18, 20, 26, 0.94);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 14px 36px rgba(0, 0, 0, 0.62);
+  animation: mmh-rate-pop-in 140ms var(--mmh-ease);
+}
+
+.mmh-sp-rate-pop-val {
+  font-size: 13.5px;
   font-weight: 700;
-  margin-left: 0.5px;
-  vertical-align: baseline;
-  transform: translateY(-0.18em);
-  line-height: 1;
+  min-width: 24px;
+  text-align: center;
+  color: var(--mmh-star-color, #4aab80);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmh-sp-rate-pop-val.is-empty {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.mmh-sp-rate-popover .mmh-star-unit {
+  width: 28px;
+  height: 28px;
+}
+
+.mmh-sp-rate-popover .mmh-star-svg {
+  width: 22px;
+  height: 22px;
+}
+
+:is(body.is-mobile, body.is-tablet) .mmh-sp-rate-popover .mmh-star-unit {
+  width: 34px;
+  height: 34px;
+}
+
+:is(body.is-mobile, body.is-tablet) .mmh-sp-rate-popover .mmh-star-svg {
+  width: 26px;
+  height: 26px;
+}
+
+.mmh-sp-rate-popover button.mmh-sp-rate-pop-clear:not(.clickable-icon) {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mmh-sp-rate-popover button.mmh-sp-rate-pop-clear:not(.clickable-icon) svg.svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+body.is-phone .mmh-sp-rate-popover.mmh-modal-root {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(16, 18, 24, 0.97);
 }
 
 /* Hero Banner Variant */
@@ -9822,14 +9902,6 @@ body.is-phone .mmh-fin-grid {
     0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-.mmh-score-ring-widget.is-hero .mmh-score-ring-val {
-  font-size: 1.2rem;
-}
-
-.mmh-score-ring-widget.is-hero .mmh-score-ring-val.is-three-digit {
-  font-size: 1.04rem;
-}
-
 .mmh-score-ring-meta {
   display: flex;
   flex-direction: column;
@@ -9847,7 +9919,7 @@ body.is-phone .mmh-fin-grid {
 }
 
 .mmh-score-ring-widget.is-hero .mmh-score-ring-stars:not(.is-locked) {
-  font-size: 1.04rem;
+  font-size: 17px;
   line-height: 1;
 }
 
@@ -9887,27 +9959,11 @@ body.is-phone .mmh-fin-grid {
     inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-.mmh-score-ring-widget.is-card .mmh-score-ring-val {
-  font-size: 12.5px;
-}
-
-.mmh-score-ring-widget.is-card .mmh-score-ring-val.is-three-digit {
-  font-size: 11px;
-}
-
 /* Compact Inline Variant (Top Artists) */
 .mmh-score-ring-widget.is-inline .mmh-score-ring-disc {
   box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.25),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.mmh-score-ring-widget.is-inline .mmh-score-ring-val {
-  font-size: 10.5px;
-}
-
-.mmh-score-ring-widget.is-inline .mmh-score-ring-val.is-three-digit {
-  font-size: 9.2px;
 }
 
 /* Lists modal search + genre filter row */
@@ -10751,17 +10807,17 @@ body.is-phone .mmh-sp-mp-artist {
 body.is-phone .mmh-sp-mp-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex: 0 0 auto;
 }
 
 body.is-phone .mmh-sp-player-dock-host.mmh-modal-root button.mmh-sp-mp-btn:not(.clickable-icon) {
-  width: 34px !important;
-  min-width: 34px !important;
-  max-width: 34px !important;
-  height: 34px !important;
-  min-height: 34px !important;
-  max-height: 34px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 999px !important;
@@ -10771,7 +10827,7 @@ body.is-phone .mmh-sp-player-dock-host.mmh-modal-root button.mmh-sp-mp-btn:not(.
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 34px !important;
+  flex: 0 0 32px !important;
 }
 
 body.is-phone .mmh-sp-player-dock-host.mmh-modal-root button.mmh-sp-mp-btn.is-liked:not(.clickable-icon) {
@@ -10936,6 +10992,13 @@ body.is-phone .mmh-sp-fs-phone-artist {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+body.is-phone .mmh-sp-fs-phone-meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 body.is-phone .mmh-modal-root button.mmh-sp-fs-phone-like:not(.clickable-icon) {
