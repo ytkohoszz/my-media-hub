@@ -9874,3 +9874,27 @@ body.is-phone .mmh-fin-grid {
 .mmh-score-ring-widget.is-inline .mmh-score-ring-num {
   font-size: 0.56rem;
 }
+
+/* Lists modal search + genre filter row */
+.mmh-list-modal-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mmh-list-modal-filters .mmh-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mmh-list-modal-filters .mmh-select {
+  width: auto;
+  max-width: 190px;
+  flex: 0 0 auto;
+}
+
+.mmh-stat-row {
+  align-items: center;
+  min-height: 32px;
+  gap: 8px;
+}
