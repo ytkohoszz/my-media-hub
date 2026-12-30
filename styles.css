@@ -10408,3 +10408,734 @@ body.is-phone .mmh-fin-grid {
   width: 36px;
   height: 36px;
 }
+
+/* ==========================================================================
+   iPhone Music Experience (v0.1.64) — Strictly body.is-phone
+   Desktop & iPad (body.is-tablet) are completely untouched.
+   ========================================================================== */
+
+/* Standalone view safe-area fallback */
+body.is-phone .workspace-leaf-content[data-type="my-media-hub-view"] > .view-content {
+  padding-top: calc(env(safe-area-inset-top, 48px) + 44px) !important;
+}
+
+/* Scene spacing & fixed px typography (immune to baseFontSize: 20) */
+body.is-phone .mmh-root.is-music-domain {
+  gap: 12px;
+  padding: 2px 2px 32px;
+}
+
+body.is-phone .mmh-root.is-music-domain.has-active-player {
+  padding-bottom: calc(env(safe-area-inset-bottom, 28px) + 148px) !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-island {
+  padding: 14px;
+  border-radius: 14px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sec-title {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-music-card-title,
+body.is-phone .mmh-root.is-music-domain button.mmh-music-card-title:not(.clickable-icon),
+body.is-phone .mmh-root.is-music-domain button.mmh-tr-title-btn:not(.clickable-icon) {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-music-card-sub,
+body.is-phone .mmh-root.is-music-domain .mmh-sp-track-sub,
+body.is-phone .mmh-root.is-music-domain button.mmh-tr-artist-btn:not(.clickable-icon) {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+
+/* Compact 2-Row Mobile Header */
+body.is-phone .mmh-root.is-music-domain .mmh-subnav-bar.is-phone-music {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-phone-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-phone-top-left,
+body.is-phone .mmh-root.is-music-domain .mmh-phone-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-domain-btn:not(.clickable-icon) {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 13px;
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-phone-icon-btn:not(.clickable-icon) {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(238, 240, 245, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-phone-icon-btn.is-active:not(.clickable-icon) {
+  background: var(--mmh-music-accent-soft);
+  color: var(--mmh-music-accent);
+  box-shadow: inset 0 0 0 1px var(--mmh-music-accent-border);
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-phone-icon-btn:not(.clickable-icon) svg.svg-icon {
+  width: 17px;
+  height: 17px;
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-phone-icon-btn .mmh-sp-conn-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 0 1.5px rgba(17, 18, 23, 0.95);
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-tabs.is-phone-strip {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 6px;
+  order: unset;
+  flex-basis: auto;
+  padding: 1px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-tabs.is-phone-strip::-webkit-scrollbar {
+  display: none;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-tabs.is-phone-strip button.mmh-tab-btn:not(.clickable-icon) {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-tabs.is-phone-strip button.mmh-tab-btn.is-active:not(.clickable-icon) {
+  background: var(--mmh-music-accent-soft);
+  color: var(--mmh-music-accent);
+  box-shadow: inset 0 0 0 0.5px var(--mmh-music-accent-border);
+}
+
+/* Collapsible Phone Search Bar */
+body.is-phone .mmh-root.is-music-domain .mmh-sp-omnibox-bar.is-phone-omnibox {
+  gap: 8px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-omnibox-bar.is-phone-omnibox .mmh-sp-search-shell {
+  max-width: none;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-omnibox-bar.is-phone-omnibox .mmh-sp-search-pill {
+  height: 40px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-omnibox-bar.is-phone-omnibox input.mmh-sp-search-input {
+  font-size: 16px !important;
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-phone-search-cancel:not(.clickable-icon) {
+  height: 36px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--mmh-music-accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Floating Mini-Player ABOVE Obsidian iOS Glass Navbar */
+body.is-phone .mmh-sp-player-dock-host {
+  position: fixed !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: calc(env(safe-area-inset-bottom, 28px) + 68px) !important;
+  z-index: 45 !important;
+  gap: 6px;
+}
+
+body.is-phone .mmh-sp-player-dock-host .mmh-sp-unlinked-bar.is-phone {
+  border-radius: 12px;
+  padding: 8px 10px;
+  gap: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+body.is-phone .mmh-sp-player-dock-host .mmh-sp-unlinked-title {
+  font-size: 13px;
+  max-width: 150px;
+}
+
+body.is-phone .mmh-sp-player-dock-host .mmh-sp-mini-player {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 58px;
+  padding: 0 8px 0 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #12141b;
+  background-image: radial-gradient(
+    220px 80px at 36px 50%,
+    color-mix(in srgb, var(--mmh-music-player-ambient) 42%, transparent) 0%,
+    transparent 80%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.62);
+  transition: --mmh-music-player-ambient 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.is-phone .mmh-sp-mp-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.is-phone .mmh-sp-mp-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1a1c24;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.is-phone .mmh-sp-mp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body.is-phone .mmh-sp-mp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body.is-phone .mmh-sp-mp-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f7f8fa;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.is-phone .mmh-sp-mp-artist {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.is-phone .mmh-sp-mp-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-btn:not(.clickable-icon) {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-btn.is-liked:not(.clickable-icon) {
+  color: #ef4444;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-btn.is-liked:not(.clickable-icon) svg.svg-icon {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-btn:not(.clickable-icon) svg.svg-icon {
+  width: 19px;
+  height: 19px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-play:not(.clickable-icon),
+body.is-phone .mmh-modal-root button.mmh-sp-mp-play:not(.clickable-icon):active,
+body.is-phone .mmh-modal-root button.mmh-sp-mp-play:not(.clickable-icon):focus {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  background: #ffffff !important;
+  color: #0a0b0e !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-play:not(.clickable-icon) svg.svg-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-mp-play:not(.clickable-icon) .mmh-pb-ic-play svg.svg-icon {
+  transform: translateX(1px);
+}
+
+body.is-phone .mmh-sp-mp-prog-track {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.is-phone .mmh-sp-mp-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--mmh-music-accent, #1ed760);
+}
+
+/* Mobile Fullscreen Player */
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs {
+  z-index: 9999 !important;
+  padding: calc(env(safe-area-inset-top, 48px) + 6px) 22px calc(env(safe-area-inset-bottom, 28px) + 18px) !important;
+  gap: 10px;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-grabber {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 2px 0 4px;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-grabber > span {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-header.is-phone {
+  padding: 4px 0;
+  gap: 10px;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-header.is-phone .mmh-sp-fs-context {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-header-spacer {
+  width: 38px;
+  flex-shrink: 0;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs button.mmh-sp-fs-icon-btn:not(.clickable-icon) {
+  width: 38px;
+  height: 38px;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-stage.is-phone {
+  padding: 12px 0;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-fs-cover {
+  width: min(82vw, 37vh);
+  border-radius: 16px;
+}
+
+body.is-phone .mmh-sp-fs-phone-panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+
+body.is-phone .mmh-sp-fs-phone-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.is-phone .mmh-sp-fs-phone-meta-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-fs-phone-title:not(.clickable-icon) {
+  padding: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+body.is-phone .mmh-sp-fs-phone-artist {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-fs-phone-like:not(.clickable-icon) {
+  width: 44px;
+  height: 44px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-fs-phone-like:not(.clickable-icon) svg.svg-icon {
+  width: 22px;
+  height: 22px;
+}
+
+body.is-phone .mmh-sp-fs-phone-seek {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.is-phone .mmh-sp-fs-phone-seek .mmh-sp-scrub-hit.is-phone-fs-seek {
+  height: 32px;
+}
+
+body.is-phone .mmh-sp-fs-phone-times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.is-phone .mmh-sp-fs-phone-time {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+
+body.is-phone .mmh-sp-fs-phone-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 0;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-pb-icon-btn.is-phone-sec:not(.clickable-icon) {
+  width: 44px;
+  height: 44px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-pb-icon-btn.is-phone-sec:not(.clickable-icon) svg.svg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-pb-icon-btn.is-phone-skip:not(.clickable-icon) {
+  width: 48px;
+  height: 48px;
+  color: #ffffff;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-pb-icon-btn.is-phone-skip:not(.clickable-icon) svg.svg-icon {
+  width: 28px;
+  height: 28px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-pb-play-btn.is-phone-fs-play:not(.clickable-icon),
+body.is-phone .mmh-modal-root button.mmh-sp-pb-play-btn.is-phone-fs-play:not(.clickable-icon):active,
+body.is-phone .mmh-modal-root button.mmh-sp-pb-play-btn.is-phone-fs-play:not(.clickable-icon):focus {
+  width: 64px;
+  height: 64px;
+}
+
+body.is-phone .mmh-modal-root button.mmh-sp-pb-play-btn.is-phone-fs-play:not(.clickable-icon) svg.svg-icon {
+  width: 26px;
+  height: 26px;
+}
+
+body.is-phone .mmh-sp-fullscreen-overlay.is-phone-fs .mmh-sp-queue-popover.is-fs {
+  left: 16px;
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 24px) + 16px);
+  width: auto;
+  max-height: 52vh;
+}
+
+/* 2-Column Grids for Playlists, Albums, Artists, Favorites & Lists */
+body.is-phone .mmh-root.is-music-domain :is(.mmh-music-covers-grid, .mmh-music-covers-grid.is-discog, .mmh-music-artists-grid, .mmh-music-grid-4, .mmh-music-lists-grid) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+/* Compact Profile Header & 5-Column Counters Row */
+body.is-phone .mmh-root.is-music-domain .mmh-profile-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 18px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-profile-name {
+  font-size: 19px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-profile-bio {
+  font-size: 12.5px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-profile-counters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  gap: 4px;
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-counter-item:not(.clickable-icon) {
+  padding: 6px 2px;
+  min-width: 0;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-counter-num {
+  font-size: 15px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-counter-label {
+  font-size: 9.5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Scrollable Segmented Controls (Favorite Music, Discography, Stats) */
+body.is-phone .mmh-root.is-music-domain .mmh-music-head-tools {
+  width: 100%;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-seg {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-seg::-webkit-scrollbar {
+  display: none;
+}
+
+body.is-phone .mmh-root.is-music-domain button.mmh-seg-btn:not(.clickable-icon) {
+  font-size: 12.5px;
+  padding: 0 11px;
+  height: 32px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Filters, Search Icon & Selects (no icon overlap, no clipped labels) */
+body.is-phone .mmh-root.is-music-domain .mmh-lib-search-ico {
+  left: 11px !important;
+}
+
+body.is-phone .mmh-root.is-music-domain input.mmh-lib-search-input {
+  padding: 0 12px 0 34px !important;
+  height: 38px !important;
+  font-size: 16px !important;
+}
+
+body.is-phone .mmh-root.is-music-domain select.mmh-lib-select {
+  height: 36px !important;
+  font-size: 12.5px !important;
+  padding: 0 22px 0 9px !important;
+}
+
+/* Full-Width Spotify Track Rows (no truncated "Пидид...") */
+body.is-phone .mmh-root.is-music-domain .mmh-track-row.is-header {
+  display: none !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-track-row.is-spotify-tracks {
+  grid-template-columns: 24px minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  padding: 7px 6px !important;
+  min-height: 54px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-track-row.is-spotify-tracks :is(.mmh-tr-album, .mmh-tr-date, .mmh-tr-plays, .mmh-tr-dur) {
+  display: none !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-track-row.is-spotify-tracks .mmh-tr-rate {
+  display: flex !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-tr-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+}
+
+body.is-phone .mmh-root.is-music-domain :is(.mmh-track-row.is-album-tl, .mmh-track-row.is-compact) {
+  grid-template-columns: 24px minmax(0, 1fr) 38px !important;
+  gap: 8px !important;
+  padding: 7px 6px !important;
+  min-height: 48px;
+}
+
+body.is-phone .mmh-root.is-music-domain :is(.mmh-track-row.is-album-tl, .mmh-track-row.is-compact) .mmh-tr-plays {
+  display: none !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-mini-track-row {
+  grid-template-columns: 42px minmax(0, 1fr) 38px !important;
+  gap: 8px !important;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-mini-track-row .mmh-tr-plays {
+  display: none !important;
+}
+
+/* Mobile Hero Banners & Action Bar */
+body.is-phone .mmh-root.is-music-domain .mmh-sp-hero {
+  padding: 20px 16px 18px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-hero-inner {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-hero-cover {
+  width: 148px;
+  height: 148px;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-hero-meta {
+  flex: 0 1 auto;
+  width: 100%;
+  align-items: center;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-hero-title {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-hero-sub {
+  justify-content: center;
+  font-size: 12.5px;
+}
+
+body.is-phone .mmh-root.is-music-domain :is(.mmh-score-ring-widget.is-hero, .mmh-sp-hero-rating-glass) {
+  margin-left: 0;
+  align-self: center;
+}
+
+body.is-phone .mmh-root.is-music-domain .mmh-sp-action-bar {
+  padding: 8px 12px 4px !important;
+  gap: 10px 12px !important;
+}
+
+/* Mobile Stats */
+body.is-phone .mmh-root.is-music-domain .mmh-stats-kpi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+body.is-phone .mmh-root.is-music-domain :is(.mmh-stats-charts-grid, .mmh-stats-lists-grid) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+}
