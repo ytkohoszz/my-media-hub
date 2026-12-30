@@ -8186,7 +8186,7 @@ body.is-phone .mmh-fin-grid {
 }
 
 /* Keep compact music buttons snug instead of stretching full-width via mmh-btn-xs */
-:is(.mmh-sp-action-bar, .mmh-music-head-tools, .mmh-sp-unlinked-actions, .mmh-local-quick-actions, .mmh-local-add-row) button.mmh-btn-xs:not(.clickable-icon) {
+:is(.mmh-sp-action-bar, .mmh-music-head-tools, .mmh-sp-unlinked-actions, .mmh-local-quick-actions, .mmh-local-add-row, .mmh-cloud-actions) button.mmh-btn-xs:not(.clickable-icon) {
   flex: 0 0 auto;
 }
 
@@ -9643,6 +9643,93 @@ body.is-phone .mmh-fin-grid {
   background: var(--color-accent-4, var(--background-modifier-active-hover));
   color: var(--color-accent-1, var(--text-accent));
   box-shadow: none;
+}
+
+/* Cloud Streaming Section inside Local Music Modal */
+.mmh-cloud-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-m, 12px);
+  -electron-corner-smoothing: var(--corner-smoothing, 60%);
+  background: var(--trans-faint-05, var(--background-secondary));
+  box-shadow: inset 0 0 0 0.5px var(--trans-faint-20, var(--background-modifier-border));
+}
+
+.mmh-cloud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-cloud-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mmh-cloud-title {
+  font-size: 0.86rem;
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-normal);
+}
+
+.mmh-cloud-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mmh-cloud-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mmh-cloud-fields .mmh-input {
+  width: 100%;
+}
+
+.mmh-cloud-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mmh-cloud-status {
+  font-size: 0.78rem;
+  font-weight: var(--font-semi-medium, 500);
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: var(--radius-s, 8px);
+}
+
+.mmh-cloud-status.is-ok {
+  color: color-mix(in oklab, var(--color-green, #4aab80) 86%, var(--text-normal));
+  background: color-mix(in oklab, var(--color-green, #4aab80) 12%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--color-green, #4aab80) 32%, transparent);
+}
+
+.mmh-cloud-status.is-err {
+  color: color-mix(in oklab, var(--color-red, #d85b57) 88%, var(--text-normal));
+  background: color-mix(in oklab, var(--color-red, #d85b57) 12%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--color-red, #d85b57) 34%, transparent);
+}
+
+:is(body.is-mobile, body.is-tablet) .mmh-cloud-actions button.mmh-btn-xs:not(.clickable-icon) {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+body.is-phone .mmh-cloud-fields .mmh-input {
+  font-size: 16px;
 }
 
 /* Responsive & Touch */
