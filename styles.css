@@ -7388,11 +7388,11 @@ body.is-phone .mmh-fin-grid {
 }
 
 .mmh-track-row.is-album-tl {
-  grid-template-columns: 28px minmax(0, 1fr) 54px 86px;
+  grid-template-columns: 28px minmax(0, 1fr) 56px 40px 54px;
 }
 
 .mmh-track-row.is-compact {
-  grid-template-columns: 28px minmax(0, 1fr) 54px 86px;
+  grid-template-columns: 28px minmax(0, 1fr) 56px 40px 54px;
 }
 
 .mmh-track-row.is-header {
@@ -7508,9 +7508,30 @@ body.is-phone .mmh-fin-grid {
 
 .mmh-tr-plays-num {
   font-size: 0.76rem;
-  color: var(--text-normal);
-  font-weight: 600;
+  color: var(--text-muted);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
+}
+
+.mmh-tr-score {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mmh-star-color, #4aab80);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mmh-tr-score.is-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--text-faint);
+}
+
+.mmh-tr-score.is-icon svg.svg-icon {
+  width: 13px;
+  height: 13px;
 }
 
 :is(.mmh-root, .mmh-modal-root) button.mmh-music-play-plus:not(.clickable-icon) {
@@ -8567,7 +8588,7 @@ body.is-phone .mmh-fin-grid {
 
 /* Spotify Full Tracks Table Columns */
 .mmh-track-row.is-spotify-tracks {
-  grid-template-columns: 30px minmax(0, 2.2fr) minmax(0, 1.3fr) 108px 72px 44px 52px;
+  grid-template-columns: 30px minmax(0, 2.2fr) minmax(0, 1.25fr) 104px 58px 40px 44px 52px;
 }
 
 .mmh-track-row.is-spotify-tracks > .mmh-tr-plays,
@@ -8577,7 +8598,7 @@ body.is-phone .mmh-fin-grid {
 }
 
 .mmh-track-row.is-album-tl {
-  grid-template-columns: 28px minmax(0, 1fr) 82px 54px;
+  grid-template-columns: 28px minmax(0, 1fr) 56px 40px 54px;
 }
 
 .mmh-tr-date {
@@ -8645,7 +8666,7 @@ body.is-phone .mmh-fin-grid {
   }
 
   .mmh-track-row.is-spotify-tracks {
-    grid-template-columns: 26px minmax(0, 1.8fr) 74px 50px;
+    grid-template-columns: 26px minmax(0, 1.8fr) 58px 40px 50px;
   }
 
   .mmh-track-row.is-spotify-tracks .mmh-tr-album,
@@ -11341,7 +11362,7 @@ body.is-phone .mmh-root.is-music-domain .mmh-track-row.is-header {
 }
 
 body.is-phone .mmh-root.is-music-domain .mmh-track-row.is-spotify-tracks {
-  grid-template-columns: 24px minmax(0, 1fr) auto !important;
+  grid-template-columns: 24px minmax(0, 1fr) 32px auto !important;
   gap: 8px !important;
   padding: 7px 6px !important;
   min-height: 54px;
@@ -11362,7 +11383,7 @@ body.is-phone .mmh-root.is-music-domain .mmh-tr-thumb {
 }
 
 body.is-phone .mmh-root.is-music-domain :is(.mmh-track-row.is-album-tl, .mmh-track-row.is-compact) {
-  grid-template-columns: 24px minmax(0, 1fr) 38px !important;
+  grid-template-columns: 24px minmax(0, 1fr) 32px 38px !important;
   gap: 8px !important;
   padding: 7px 6px !important;
   min-height: 48px;
