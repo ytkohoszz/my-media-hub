@@ -9622,3 +9622,49 @@ body.is-phone .mmh-fin-grid {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* Spotify Official API Sync */
+.mmh-sp-conn-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.is-spotify-connected .mmh-sp-conn-dot,
+.mmh-spotify-status-pill.is-connected .mmh-sp-conn-dot {
+  background: #1db954;
+}
+
+.mmh-spotify-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  box-shadow: 0 0 0 0.5px var(--trans-faint-25, var(--background-modifier-border));
+}
+
+.mmh-spotify-status-pill.is-connected {
+  color: var(--text-normal);
+  background: color-mix(in oklab, #1db954 14%, var(--background-primary));
+  box-shadow: 0 0 0 0.5px color-mix(in oklab, #1db954 36%, transparent);
+}
+
+.mmh-spotify-pl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mmh-spotify-pl-row .mmh-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
