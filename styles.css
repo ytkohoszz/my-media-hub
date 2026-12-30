@@ -9898,3 +9898,490 @@ body.is-phone .mmh-fin-grid {
   min-height: 32px;
   gap: 8px;
 }
+
+/* ==========================================================================
+   Music Visual Redesign (v0.1.61) — Spotify Obsidian Depth, Ambient Washes
+   & Switchable Accents (Spotify Green / Dynamic Cover / Velocity Theme)
+   Performance-first: zero backdrop-filter on scrollable islands/cards.
+   ========================================================================== */
+
+@property --mmh-music-ambient-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #173d28;
+}
+
+@property --mmh-music-player-ambient {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #173d28;
+}
+
+/* Accent Tokens */
+:is(.mmh-music-canvas, .mmh-root.is-music-domain, .mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay) {
+  --mmh-music-accent: #1ed760;
+  --mmh-music-accent-deep: #169c46;
+  --mmh-music-accent-soft: rgba(30, 215, 96, 0.15);
+  --mmh-music-accent-border: rgba(30, 215, 96, 0.38);
+  --mmh-music-accent-glow: rgba(30, 215, 96, 0.36);
+  --mmh-music-on-accent: #07120a;
+}
+
+:is(.mmh-music-canvas, .mmh-root.is-music-domain, .mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay).mmh-accent-spotify {
+  --mmh-music-accent: #1ed760;
+  --mmh-music-accent-deep: #169c46;
+  --mmh-music-accent-soft: rgba(30, 215, 96, 0.15);
+  --mmh-music-accent-border: rgba(30, 215, 96, 0.38);
+  --mmh-music-accent-glow: rgba(30, 215, 96, 0.36);
+  --mmh-music-on-accent: #07120a;
+}
+
+:is(.mmh-music-canvas, .mmh-root.is-music-domain, .mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay).mmh-accent-dynamic {
+  --mmh-music-accent: rgb(var(--mmh-dyn-accent-rgb, 30, 215, 96));
+  --mmh-music-accent-deep: color-mix(in srgb, rgb(var(--mmh-dyn-accent-rgb, 30, 215, 96)) 74%, #000000);
+  --mmh-music-accent-soft: rgba(var(--mmh-dyn-accent-rgb, 30, 215, 96), 0.16);
+  --mmh-music-accent-border: rgba(var(--mmh-dyn-accent-rgb, 30, 215, 96), 0.42);
+  --mmh-music-accent-glow: rgba(var(--mmh-dyn-accent-rgb, 30, 215, 96), 0.36);
+  --mmh-music-on-accent: var(--mmh-dyn-on-accent, #090a0d);
+}
+
+:is(.mmh-music-canvas, .mmh-root.is-music-domain, .mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay).mmh-accent-velocity {
+  --mmh-music-accent: var(--interactive-accent);
+  --mmh-music-accent-deep: color-mix(in srgb, var(--interactive-accent) 76%, #000000);
+  --mmh-music-accent-soft: var(--color-accent-4, color-mix(in srgb, var(--interactive-accent) 16%, transparent));
+  --mmh-music-accent-border: var(--color-accent-3, color-mix(in srgb, var(--interactive-accent) 40%, transparent));
+  --mmh-music-accent-glow: color-mix(in srgb, var(--interactive-accent) 36%, transparent);
+  --mmh-music-on-accent: var(--text-on-accent, #ffffff);
+}
+
+/* Deep Obsidian Canvas + Smooth Ambient Cover Wash */
+.mmh-music-canvas {
+  background-color: #090a0d !important;
+  background-image:
+    radial-gradient(
+      ellipse 115% 440px at 18% -60px,
+      color-mix(in srgb, var(--mmh-music-ambient-color) 42%, transparent) 0%,
+      color-mix(in srgb, var(--mmh-music-ambient-color) 14%, transparent) 52%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 70% 300px at 86% -40px,
+      color-mix(in srgb, var(--mmh-music-ambient-color) 24%, transparent) 0%,
+      transparent 75%
+    ) !important;
+  background-repeat: no-repeat !important;
+  transition: --mmh-music-ambient-color 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stepped Dark Surfaces */
+.mmh-root.is-music-domain .mmh-subnav-bar {
+  background: rgba(17, 18, 23, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+.mmh-root.is-music-domain .mmh-domain-seg {
+  background: rgba(8, 9, 12, 0.82);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 0.5px rgba(255, 255, 255, 0.07);
+}
+
+.mmh-root.is-music-domain button.mmh-domain-btn.is-active:not(.clickable-icon) {
+  background: linear-gradient(180deg, var(--mmh-music-accent) 0%, var(--mmh-music-accent-deep) 100%);
+  color: var(--mmh-music-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 14px var(--mmh-music-accent-glow);
+}
+
+.mmh-root.is-music-domain button.mmh-tab-btn.is-active:not(.clickable-icon) {
+  background: var(--mmh-music-accent-soft);
+  color: var(--mmh-music-accent);
+  box-shadow: inset 0 0 0 0.5px var(--mmh-music-accent-border);
+}
+
+.mmh-root.is-music-domain button.mmh-tab-btn:not(.clickable-icon):hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f4f6;
+}
+
+.mmh-root.is-music-domain .mmh-island {
+  background: rgba(19, 20, 26, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 0 0 0.5px rgba(255, 255, 255, 0.075),
+    0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.mmh-root.is-music-domain .mmh-surface {
+  background: rgba(13, 14, 18, 0.82);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.065);
+}
+
+/* Accent Picker Button */
+:is(.mmh-root, .mmh-modal-root) button.mmh-music-accent-btn:not(.clickable-icon) {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  gap: 0;
+  border-radius: 999px;
+}
+
+.mmh-music-accent-dot {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--mmh-music-accent, #1ed760);
+  box-shadow:
+    0 0 0 1.5px rgba(17, 18, 23, 0.95),
+    0 0 8px var(--mmh-music-accent-glow, rgba(30, 215, 96, 0.5));
+  pointer-events: none;
+}
+
+/* Sculpted Buttons & Search Pill */
+.mmh-root.is-music-domain button.mmh-btn-primary:not(.clickable-icon) {
+  background: linear-gradient(180deg, var(--mmh-music-accent) 0%, var(--mmh-music-accent-deep) 100%);
+  color: var(--mmh-music-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 16px var(--mmh-music-accent-glow);
+  transition: transform 130ms var(--mmh-ease), box-shadow 150ms var(--mmh-ease), filter 130ms var(--mmh-ease);
+}
+
+.mmh-root.is-music-domain button.mmh-btn-primary:not(.clickable-icon):hover {
+  opacity: 1;
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 22px var(--mmh-music-accent-glow);
+}
+
+.mmh-root.is-music-domain button.mmh-btn-ghost:not(.clickable-icon),
+.mmh-root.is-music-domain button.mmh-sp-icon-circle:not(.clickable-icon),
+.mmh-root.is-music-domain button.mmh-sp-circle-nav-btn:not(.clickable-icon) {
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0.5px rgba(255, 255, 255, 0.09);
+  color: rgba(236, 238, 242, 0.88);
+}
+
+.mmh-root.is-music-domain button.mmh-btn-ghost:not(.clickable-icon):hover,
+.mmh-root.is-music-domain button.mmh-sp-icon-circle:not(.clickable-icon):hover,
+.mmh-root.is-music-domain button.mmh-sp-circle-nav-btn:not(.clickable-icon):hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+.mmh-root.is-music-domain button.mmh-btn-ghost.is-active:not(.clickable-icon),
+.mmh-root.is-music-domain button.mmh-sp-icon-circle.is-accent:not(.clickable-icon),
+.mmh-root.is-music-domain button.mmh-sp-circle-nav-btn.is-active:not(.clickable-icon) {
+  background: var(--mmh-music-accent-soft);
+  color: var(--mmh-music-accent);
+  box-shadow: inset 0 0 0 1px var(--mmh-music-accent-border);
+}
+
+.mmh-root.is-music-domain button.mmh-sp-icon-circle.is-liked:not(.clickable-icon) {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.32);
+}
+
+.mmh-root.is-music-domain .mmh-sp-search-pill {
+  background: rgba(22, 23, 29, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+.mmh-root.is-music-domain .mmh-sp-search-pill:focus-within {
+  background: rgba(28, 30, 38, 0.96);
+  box-shadow:
+    0 0 0 1.5px var(--mmh-music-accent),
+    0 0 18px var(--mmh-music-accent-glow);
+}
+
+/* Cards Elevation & Hover Specular */
+.mmh-root.is-music-domain .mmh-music-cover-card,
+.mmh-root.is-music-domain .mmh-music-list-card {
+  background: rgba(255, 255, 255, 0.02);
+  transition: background-color 160ms var(--mmh-ease), box-shadow 160ms var(--mmh-ease), transform 160ms var(--mmh-ease);
+}
+
+.mmh-root.is-music-domain .mmh-music-cover-card:hover,
+.mmh-root.is-music-domain .mmh-music-artist-card:hover,
+.mmh-root.is-music-domain .mmh-sp-top-result-card:hover,
+.mmh-root.is-music-domain .mmh-music-list-card:hover {
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 0.5px var(--mmh-music-accent-border),
+    0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.mmh-root.is-music-domain .mmh-music-artist-card,
+.mmh-root.is-music-domain .mmh-sp-top-result-card {
+  background: rgba(20, 21, 27, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+.mmh-root.is-music-domain .mmh-music-cover-frame {
+  background: #14161c;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.5),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+.mmh-root.is-music-domain button.mmh-music-card-title:not(.clickable-icon):hover,
+.mmh-root.is-music-domain button.mmh-music-artist-name:not(.clickable-icon):hover,
+.mmh-root.is-music-domain button.mmh-tr-title-btn:not(.clickable-icon):hover {
+  color: var(--mmh-music-accent);
+}
+
+.mmh-root.is-music-domain .mmh-sp-verified-dot,
+.mmh-root.is-music-domain .mmh-music-log-delta {
+  color: var(--mmh-music-accent);
+}
+
+.mmh-root.is-music-domain .mmh-battle-prog-fill {
+  background: var(--mmh-music-accent);
+  box-shadow: 0 0 10px var(--mmh-music-accent-glow);
+}
+
+/* Flowing Ambient Detail Stage & Hero Banner */
+.mmh-root.is-music-domain .mmh-sp-stage {
+  border-radius: calc(var(--radius-ml, 14px) + 4px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mmh-music-ambient-color) 32%, #0d0f14) 0%,
+    color-mix(in srgb, var(--mmh-music-ambient-color) 11%, #0c0e13) 260px,
+    transparent 440px
+  );
+  transition: --mmh-music-ambient-color 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mmh-root.is-music-domain .mmh-sp-hero {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--mmh-music-ambient-color) 58%, #101217) 0%,
+    color-mix(in srgb, var(--mmh-music-ambient-color) 24%, #0e1015) 68%,
+    rgba(14, 16, 21, 0.92) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.mmh-root.is-music-domain .mmh-sp-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(10, 11, 15, 0.48) 70%,
+    rgba(10, 11, 15, 0.84) 100%
+  );
+}
+
+.mmh-root.is-music-domain .mmh-sp-hero-cover {
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.mmh-root.is-music-domain .mmh-sp-hero-title {
+  color: #f7f8fa;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Primary Hero Play Circle */
+.mmh-root.is-music-domain button.mmh-sp-play-circle:not(.clickable-icon) {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(180deg, var(--mmh-music-accent) 0%, var(--mmh-music-accent-deep) 100%);
+  color: var(--mmh-music-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 8px 24px var(--mmh-music-accent-glow);
+  transition: transform 140ms var(--mmh-ease), box-shadow 160ms var(--mmh-ease), filter 140ms var(--mmh-ease);
+}
+
+.mmh-root.is-music-domain button.mmh-sp-play-circle:not(.clickable-icon):hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 30px var(--mmh-music-accent-glow);
+}
+
+.mmh-root.is-music-domain button.mmh-sp-play-circle:not(.clickable-icon):active {
+  transform: scale(0.97);
+}
+
+.mmh-root.is-music-domain button.mmh-sp-play-circle.is-secondary:not(.clickable-icon) {
+  background: rgba(20, 22, 28, 0.9);
+  color: var(--mmh-music-accent);
+  box-shadow: inset 0 0 0 1.5px var(--mmh-music-accent-border);
+}
+
+/* Tracklist Rows & Active 3-Bar Equalizer (GPU transform-only) */
+.mmh-root.is-music-domain .mmh-track-row:not(.is-header):hover {
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: none;
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-playing {
+  background: color-mix(in srgb, var(--mmh-music-accent) 11%, transparent);
+  box-shadow: inset 2px 0 0 var(--mmh-music-accent);
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-playing .mmh-tr-title-btn,
+.mmh-root.is-music-domain button.mmh-tr-play-cell.is-active:not(.clickable-icon) {
+  color: var(--mmh-music-accent);
+}
+
+.mmh-tr-eq {
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 14px;
+  height: 13px;
+}
+
+.mmh-tr-eq > span {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mmh-music-accent, #1ed760);
+  transform-origin: bottom center;
+  transform: scaleY(0.35);
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-num-txt,
+.mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-play-ico {
+  display: none;
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-eq {
+  display: inline-flex;
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-eq > span:nth-child(1) {
+  animation: mmh-eq-bounce 0.85s ease-in-out infinite;
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-eq > span:nth-child(2) {
+  animation: mmh-eq-bounce 0.68s ease-in-out 0.18s infinite;
+}
+
+.mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-eq > span:nth-child(3) {
+  animation: mmh-eq-bounce 0.94s ease-in-out 0.34s infinite;
+}
+
+@keyframes mmh-eq-bounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmh-music-canvas,
+  .mmh-root.is-music-domain .mmh-sp-stage,
+  .mmh-sp-player-dock-host.is-music-domain .mmh-sp-player-bar {
+    transition: none;
+  }
+
+  .mmh-root.is-music-domain .mmh-track-row.is-audio-playing:not(:hover) .mmh-tr-eq > span {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
+
+/* Bottom Player Dock — 100% Opaque Obsidian + Subtle Left Cover Aura */
+.mmh-sp-player-dock-host.is-music-domain .mmh-sp-player-bar {
+  background-color: #0a0b0e;
+  background-image: radial-gradient(
+    340px 110px at 84px 50%,
+    color-mix(in srgb, var(--mmh-music-player-ambient) 34%, transparent) 0%,
+    transparent 78%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 -12px 32px rgba(0, 0, 0, 0.45);
+  transition: --mmh-music-player-ambient 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mmh-sp-player-dock-host.is-music-domain .mmh-sp-unlinked-bar {
+  background: #0d0f13;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Keep bottom player Play/Pause button strictly pure white #ffffff */
+.mmh-sp-player-dock-host.is-music-domain button.mmh-sp-pb-play-btn:not(.clickable-icon):hover {
+  box-shadow:
+    0 4px 16px rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+:is(.mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay) button.mmh-sp-pb-icon-btn.is-accent:not(.clickable-icon) {
+  position: relative;
+  color: var(--mmh-music-accent);
+}
+
+:is(.mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay) button.mmh-sp-pb-icon-btn.is-accent[title="Перемешать"]:not(.clickable-icon)::after,
+:is(.mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay) button.mmh-sp-pb-icon-btn.is-accent[title="Повтор"]:not(.clickable-icon)::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: var(--mmh-music-accent);
+  box-shadow: 0 0 6px var(--mmh-music-accent-glow);
+}
+
+:is(.mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay) .mmh-sp-scrub-hit:hover .mmh-sp-scrub-fill,
+:is(.mmh-sp-player-dock-host.is-music-domain, .mmh-sp-fullscreen-overlay) .mmh-sp-scrub-hit.is-dragging .mmh-sp-scrub-fill {
+  background: var(--mmh-music-accent);
+  box-shadow: 0 0 10px var(--mmh-music-accent-glow);
+}
+
+.mmh-sp-player-dock-host.is-music-domain .mmh-sp-queue-popover {
+  background: rgba(16, 17, 22, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.62),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+.mmh-sp-player-dock-host.is-music-domain button.mmh-sp-queue-row.is-active:not(.clickable-icon) .mmh-sp-queue-title {
+  color: var(--mmh-music-accent);
+}
+
+/* Mobile / Tablet Performance Compromises (iPhone & iPad) */
+:is(body.is-mobile, body.is-tablet) .mmh-root.is-music-domain .mmh-sp-hero-bg-blur {
+  display: none;
+}
+
+:is(body.is-mobile, body.is-tablet) .mmh-root.is-music-domain .mmh-sp-hero-rating-glass,
+:is(body.is-mobile, body.is-tablet) .mmh-root.is-music-domain .mmh-score-ring-widget.is-hero {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(10, 12, 16, 0.78);
+}
+
+:is(body.is-mobile, body.is-tablet) :is(.mmh-root, .mmh-modal-root) button.mmh-music-accent-btn:not(.clickable-icon) {
+  width: 36px;
+  height: 36px;
+}
