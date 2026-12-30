@@ -8489,6 +8489,8 @@ body.is-phone .mmh-fin-grid {
 
 .mmh-music-cover-card.is-artist .mmh-music-card-sub {
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
 }
 
 :is(.mmh-root, .mmh-modal-root) .mmh-music-cover-card.is-artist button.mmh-music-card-title:not(.clickable-icon),
@@ -11201,6 +11203,12 @@ body.is-phone .mmh-root.is-music-domain button.mmh-seg-btn:not(.clickable-icon) 
   height: 30px;
   white-space: nowrap;
   flex: 0 0 auto;
+}
+
+body.is-phone .mmh-root.is-music-domain :is(.mmh-music-head-tools, .mmh-lib-filter-bar) > .mmh-seg button.mmh-seg-btn:not(.clickable-icon) {
+  flex: 1 0 auto;
+  justify-content: center;
+  text-align: center;
 }
 
 /* Filters, Search Icon & Selects (no icon overlap, no clipped labels) */
