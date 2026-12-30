@@ -11572,3 +11572,421 @@ body.is-phone .mmh-root.is-music-domain :is(.mmh-stats-charts-grid, .mmh-stats-l
   grid-template-columns: minmax(0, 1fr) !important;
   gap: 10px !important;
 }
+
+/* ==========================================================================
+   Media Mode — Letterboxd Slate Theme (Visual-Only Scope)
+   Applies strictly to .mmh-media-canvas & .mmh-root.is-media-domain.
+   Leaves Music (Spotify theme) and Obsidian modals (.mmh-modal-root) intact.
+   ========================================================================== */
+
+.mmh-root.is-media-domain {
+  color-scheme: dark;
+  --mmh-lb-bg: #14181c;
+  --mmh-lb-bg-deep: #101418;
+  --mmh-lb-surface: #1a2027;
+  --mmh-lb-surface-2: #20272e;
+  --mmh-lb-elevated: #2c3440;
+  --mmh-lb-elevated-hover: #384350;
+  --mmh-lb-border: #445566;
+  --mmh-lb-text: #d8e0e8;
+  --mmh-lb-text-bright: #ffffff;
+  --mmh-lb-muted: #99aabb;
+  --mmh-lb-faint: #667788;
+  --mmh-lb-green: #00e054;
+  --mmh-lb-green-btn: #00ac1c;
+  --mmh-lb-green-deep: #008f18;
+  --mmh-lb-orange: #ff8000;
+  --mmh-lb-blue: #40bcf4;
+
+  /* Remap Obsidian & Velocity tokens locally for the Media surface */
+  --background-primary: var(--mmh-lb-bg);
+  --background-primary-alt: var(--mmh-lb-bg-deep);
+  --background-secondary: var(--mmh-lb-surface);
+  --background-secondary-alt: var(--mmh-lb-surface-2);
+  --background-modifier-border: rgba(153, 170, 187, 0.16);
+  --background-modifier-border-hover: rgba(153, 170, 187, 0.28);
+  --background-modifier-hover: rgba(216, 224, 232, 0.08);
+  --background-modifier-active-hover: rgba(0, 224, 84, 0.14);
+  --background-modifier-form-field: #1b2229;
+
+  --text-normal: var(--mmh-lb-text);
+  --text-muted: var(--mmh-lb-muted);
+  --text-faint: var(--mmh-lb-faint);
+  --color-base-100: var(--mmh-lb-text-bright);
+  --color-base-70: var(--mmh-lb-text);
+  --color-base-60: var(--mmh-lb-muted);
+  --color-base-50: var(--mmh-lb-faint);
+
+  --interactive-accent: var(--mmh-lb-green);
+  --interactive-accent-hover: #21e86b;
+  --text-accent: var(--mmh-lb-green);
+  --text-on-accent: #ffffff;
+  --color-accent-1: var(--mmh-lb-green);
+  --color-accent-3: rgba(0, 224, 84, 0.45);
+  --color-accent-4: rgba(0, 224, 84, 0.14);
+
+  --trans-faint-05: rgba(216, 224, 232, 0.04);
+  --trans-faint-10: rgba(216, 224, 232, 0.07);
+  --trans-faint-15: rgba(216, 224, 232, 0.11);
+  --trans-faint-20: rgba(153, 170, 187, 0.18);
+  --trans-faint-25: rgba(153, 170, 187, 0.24);
+  --trans-faint-30: rgba(153, 170, 187, 0.3);
+
+  --mmh-star-color: var(--mmh-lb-green);
+  --mmh-heart-color: var(--mmh-lb-orange);
+  --mmh-stage-bg: var(--mmh-lb-surface);
+
+  color: var(--mmh-lb-text);
+}
+
+/* Slate Header-to-Canvas Gradient (Signature Letterboxd Backdrop) */
+.mmh-media-canvas {
+  background-color: #14181c !important;
+  background-image: linear-gradient(180deg, #1c232a 0%, #171c21 260px, #14181c 560px) !important;
+  background-repeat: no-repeat !important;
+  color-scheme: dark;
+}
+
+/* Stepped Slate Surfaces */
+:where(.mmh-root.is-media-domain) .mmh-subnav-bar {
+  background: rgba(20, 24, 28, 0.92);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.06),
+    0 0 0 1px rgba(68, 85, 102, 0.38),
+    0 10px 26px rgba(0, 0, 0, 0.32);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-island {
+  background: rgba(26, 32, 39, 0.88);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.05),
+    0 0 0 1px rgba(68, 85, 102, 0.28),
+    0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-surface {
+  background: rgba(20, 24, 28, 0.78);
+  box-shadow: 0 0 0 1px rgba(68, 85, 102, 0.26);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-subnav-sep {
+  background: rgba(68, 85, 102, 0.48);
+}
+
+/* Domain Switcher with Classic Letterboxd Three-Dot Emblem */
+:where(.mmh-root.is-media-domain) .mmh-domain-seg {
+  background: #101418;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(68, 85, 102, 0.38);
+}
+
+.mmh-root.is-media-domain button.mmh-domain-btn:not(.clickable-icon) {
+  color: var(--mmh-lb-muted);
+}
+
+.mmh-root.is-media-domain button.mmh-domain-btn:not(.clickable-icon):hover {
+  color: var(--mmh-lb-text-bright);
+}
+
+.mmh-root.is-media-domain button.mmh-domain-btn.is-active:not(.clickable-icon) {
+  background: #2c3440;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.14),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  gap: 6px;
+}
+
+.mmh-root.is-media-domain button.mmh-domain-btn.is-active:not(.clickable-icon) .mmh-btn-ic {
+  display: none;
+}
+
+.mmh-root.is-media-domain button.mmh-domain-btn.is-active:not(.clickable-icon)::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 10px;
+  flex-shrink: 0;
+  background-image:
+    radial-gradient(circle 4.5px at 5px 5px, #ff8000 96%, transparent 100%),
+    radial-gradient(circle 4.5px at 12.5px 5px, #00e054 96%, transparent 100%),
+    radial-gradient(circle 4.5px at 20px 5px, #40bcf4 96%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+/* Uppercase Editorial Navigation Tabs with Green Underline */
+.mmh-root.is-media-domain button.mmh-tab-btn:not(.clickable-icon) {
+  color: var(--mmh-lb-muted);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  transition: color 140ms var(--mmh-ease), background-color 140ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease);
+}
+
+.mmh-root.is-media-domain button.mmh-tab-btn:not(.clickable-icon):hover {
+  color: var(--mmh-lb-text-bright);
+  background: rgba(221, 238, 255, 0.06);
+}
+
+.mmh-root.is-media-domain button.mmh-tab-btn.is-active:not(.clickable-icon) {
+  background: transparent;
+  color: var(--mmh-lb-text-bright);
+  font-weight: 700;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--mmh-lb-green);
+}
+
+.mmh-root.is-media-domain button.mmh-tab-btn.is-active:not(.clickable-icon):hover {
+  background: rgba(0, 224, 84, 0.06);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-tab-count {
+  color: var(--mmh-lb-faint);
+  opacity: 1;
+}
+
+/* Letterboxd + LOG Green Primary Button & Slate Secondary Buttons */
+.mmh-root.is-media-domain button.mmh-btn-primary:not(.clickable-icon) {
+  background: linear-gradient(180deg, #00b61e 0%, #009a18 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(0, 172, 28, 0.28);
+  transition: filter 130ms var(--mmh-ease), transform 130ms var(--mmh-ease), box-shadow 140ms var(--mmh-ease);
+}
+
+.mmh-root.is-media-domain button.mmh-btn-primary:not(.clickable-icon):hover {
+  opacity: 1;
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 12px rgba(0, 224, 84, 0.34);
+}
+
+.mmh-root.is-media-domain button.mmh-btn-ghost:not(.clickable-icon),
+.mmh-root.is-media-domain button.mmh-eco-btn:not(.clickable-icon) {
+  background: var(--mmh-lb-elevated);
+  color: #c8d4df;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.08),
+    0 0 0 1px rgba(68, 85, 102, 0.32);
+}
+
+.mmh-root.is-media-domain button.mmh-btn-ghost:not(.clickable-icon):hover,
+.mmh-root.is-media-domain button.mmh-eco-btn:not(.clickable-icon):hover {
+  background: var(--mmh-lb-elevated-hover);
+  color: #ffffff;
+}
+
+.mmh-root.is-media-domain button.mmh-btn-ghost.is-active:not(.clickable-icon) {
+  background: rgba(0, 224, 84, 0.14);
+  color: var(--mmh-lb-green);
+  box-shadow: inset 0 0 0 1px rgba(0, 224, 84, 0.48);
+}
+
+/* Segmented Controls */
+:where(.mmh-root.is-media-domain) .mmh-seg {
+  background: #101418;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(68, 85, 102, 0.34);
+}
+
+.mmh-root.is-media-domain button.mmh-seg-btn:not(.clickable-icon) {
+  color: var(--mmh-lb-muted);
+  border-radius: 4px;
+}
+
+.mmh-root.is-media-domain button.mmh-seg-btn:not(.clickable-icon):hover {
+  color: #ffffff;
+}
+
+.mmh-root.is-media-domain button.mmh-seg-btn.is-active:not(.clickable-icon) {
+  background: var(--mmh-lb-elevated);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(221, 238, 255, 0.12);
+}
+
+/* Uppercase Section Headers & #456 Divider Rule */
+:where(.mmh-root.is-media-domain) .mmh-sec-head {
+  border-bottom: 1px solid var(--mmh-lb-border);
+  padding-bottom: 7px;
+  margin-bottom: 13px;
+}
+
+:where(.mmh-root.is-media-domain) .mmh-sec-title {
+  color: var(--mmh-lb-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Profile Header & Counters */
+:where(.mmh-root.is-media-domain) .mmh-avatar {
+  background: var(--mmh-lb-surface-2);
+  color: var(--mmh-lb-text-bright);
+  box-shadow:
+    0 0 0 1px var(--mmh-lb-border),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-profile-name {
+  color: var(--mmh-lb-text-bright);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-profile-bio {
+  color: var(--mmh-lb-muted);
+}
+
+.mmh-root.is-media-domain button.mmh-counter-item:not(.clickable-icon) {
+  border-right-color: rgba(68, 85, 102, 0.45);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-counter-num {
+  color: var(--mmh-lb-text-bright);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-counter-label {
+  color: var(--mmh-lb-muted);
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.07em;
+}
+
+.mmh-root.is-media-domain button.mmh-counter-item:not(.clickable-icon):hover .mmh-counter-num {
+  color: var(--mmh-lb-green);
+}
+
+/* Framed Letterboxd 2:3 Poster Cards (low specificity to preserve batch/drag states) */
+:where(.mmh-root.is-media-domain) .mmh-poster-frame {
+  border-radius: 4px;
+  background: #1d242c;
+  box-shadow:
+    inset 0 0 0 1px rgba(221, 238, 255, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-poster-frame:hover {
+  box-shadow:
+    inset 0 0 0 2px var(--mmh-lb-green),
+    0 0 0 2px var(--mmh-lb-green),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-poster-frame:focus-visible {
+  outline: 2px solid var(--mmh-lb-green);
+  outline-offset: 2px;
+}
+
+:where(.mmh-root.is-media-domain) .mmh-poster-fallback {
+  background:
+    radial-gradient(circle at 82% 16%, rgba(64, 188, 244, 0.14), transparent 58%),
+    radial-gradient(circle at 18% 88%, rgba(0, 224, 84, 0.09), transparent 55%),
+    linear-gradient(160deg, #242d37 0%, #161b21 100%);
+  color: var(--mmh-lb-text);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-poster-title-line:hover {
+  color: var(--mmh-lb-text-bright);
+}
+
+/* Seamless Detail Stage & Framed Poster */
+:where(.mmh-root.is-media-domain) .mmh-detail-stage {
+  --mmh-stage-solid: #14181c;
+  background: #14181c;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(68, 85, 102, 0.28);
+}
+
+:where(.mmh-root.is-media-domain) .mmh-detail-poster-box {
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(221, 238, 255, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Detail Editorial Tabs */
+.mmh-root.is-media-domain button.mmh-lb-tab:not(.clickable-icon) {
+  color: var(--mmh-lb-muted);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.mmh-root.is-media-domain button.mmh-lb-tab:not(.clickable-icon):hover {
+  color: var(--mmh-lb-text-bright);
+}
+
+.mmh-root.is-media-domain button.mmh-lb-tab.is-active:not(.clickable-icon) {
+  color: var(--mmh-lb-text-bright);
+}
+
+.mmh-root.is-media-domain button.mmh-lb-tab.is-active:not(.clickable-icon)::after {
+  background: var(--mmh-lb-green);
+}
+
+/* Signature Tri-Color Quick Toggles: Green Watched / Orange Like / Blue Watchlist */
+.mmh-root.is-media-domain button.mmh-quick-toggle.is-watched:not(.clickable-icon) {
+  color: var(--mmh-lb-green);
+  background: rgba(0, 224, 84, 0.12);
+}
+
+.mmh-root.is-media-domain button.mmh-quick-toggle.is-liked:not(.clickable-icon) {
+  color: var(--mmh-lb-orange);
+  background: rgba(255, 128, 0, 0.12);
+}
+
+.mmh-root.is-media-domain button.mmh-quick-toggle.is-watchlist:not(.clickable-icon) {
+  color: var(--mmh-lb-blue);
+  background: rgba(64, 188, 244, 0.12);
+}
+
+/* Dark-Canvas Parity for Favorite Person Gold Accents When Obsidian Uses Light Theme */
+body.theme-light .mmh-root.is-media-domain a.mmh-byline-link.is-favorite-person,
+body.theme-light .mmh-root.is-media-domain button.mmh-byline-link.is-favorite-person:not(.clickable-icon) {
+  color: #f3d280;
+  text-decoration-color: color-mix(in oklab, #eab844 55%, transparent);
+  text-shadow: 0 0 12px color-mix(in oklab, #eab844 32%, transparent);
+}
+
+body.theme-light .mmh-root.is-media-domain a.mmh-byline-link.is-favorite-person:hover,
+body.theme-light .mmh-root.is-media-domain button.mmh-byline-link.is-favorite-person:not(.clickable-icon):hover {
+  color: #fae3a2;
+  text-decoration-color: #f2c95c;
+  text-shadow: 0 0 15px color-mix(in oklab, #eab844 45%, transparent);
+}
+
+body.theme-light .mmh-root.is-media-domain button.mmh-credit-chip.is-favorite-person:not(.clickable-icon) {
+  background: color-mix(in oklab, #e6b94c 12%, var(--background-primary));
+  color: #f3d280;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, #eab844 52%, transparent),
+    0 0 12px -2px color-mix(in oklab, #eab844 26%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff3c4 14%, transparent);
+}
+
+body.theme-light .mmh-root.is-media-domain button.mmh-credit-chip.is-favorite-person:not(.clickable-icon):hover {
+  background: color-mix(in oklab, #e6b94c 19%, var(--background-primary));
+  color: #fae3a2;
+  box-shadow:
+    0 0 0 0.5px color-mix(in oklab, #f2c95c 76%, transparent),
+    0 0 16px -1px color-mix(in oklab, #eab844 38%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff3c4 20%, transparent);
+}
